@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">LIVE VAULT</string>
+    <string name="clipboard_history">Klembordgeschiedenis</string>
+    <string name="items_stored_locally">%1$d items lokaal opgeslagen</string>
+    <string name="search_placeholder">Zoek clips, code, links...</string>
+    <string name="incognito_active">Incognitomodus actief</string>
+    <string name="incognito_desc">Automatisch opslaan van klembord is gepauzeerd voor privacy.</string>
+    <string name="system_clipboard">SYSTEEM KLEMBORD</string>
+    <string name="auto_synced">Automatisch gesynchroniseerd</string>
+    <string name="save">Opslaan</string>
+    <string name="vault_empty">Kluis is leeg</string>
+    <string name="empty_hint">Kopieer tekst om automatisch vast te leggen, of tik op + om een snippet te maken.</string>
+    <string name="privacy_shield">PRIVACY SCHILD</string>
+    <string name="on_device">100% Op Apparaat</string>
+    <string name="secure_lock">Veilige Vergrendeling</string>
+    <string name="onboarding_title_1">Welkom bij ClipVault</string>
+    <string name="onboarding_desc_1">Jouw bliksemsnelle, lokaal-eerst klembordbeheerder en snippet-kluis.</string>
+    <string name="onboarding_title_2">Direct Automatisch Vastleggen</string>
+    <string name="onboarding_desc_2">Leg gekopieerde tekst, codesnippets, links en kleurcodes moeiteloos vast.</string>
+    <string name="onboarding_title_3">100% Privacy Op Apparaat</string>
+    <string name="onboarding_desc_3">Jouw clips verlaten je apparaat nooit. Lokaal geïndexeerd met SQLite.</string>
+    <string name="onboarding_title_4">Rechten &amp; Meldingen</string>
+    <string name="onboarding_desc_4">Geef meldingsrechten om snelle klembordacties te ontvangen.</string>
+    <string name="grant_permission">Toestemming Verlenen</string>
+    <string name="permission_granted">Toestemming Verleend</string>
+    <string name="get_started">Aan de slag</string>
+    <string name="next">Volgende</string>
+    <string name="skip">Overslaan</string>
+    <string name="ad_notice">Gesponsorde Partner</string>
+    <string name="ad_support_app">Beleefde advertenties houden ClipVault 100% gratis</string>
+</resources>

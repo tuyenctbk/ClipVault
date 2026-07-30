@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">ОНЛАЙН СЕЙФ</string>
+    <string name="clipboard_history">История буфера обмена</string>
+    <string name="items_stored_locally">Сохранено локально: %1$d</string>
+    <string name="search_placeholder">Поиск заметок, кода, ссылок...</string>
+    <string name="incognito_active">Режим инкогнито активен</string>
+    <string name="incognito_desc">Автосохранение приостановлено для конфиденциальности.</string>
+    <string name="system_clipboard">БУФЕР ОБМЕНА</string>
+    <string name="auto_synced">Автосинхронизация</string>
+    <string name="save">Сохранить</string>
+    <string name="vault_empty">Сейф пуст</string>
+    <string name="empty_hint">Скопируйте текст в любом месте для сохранения или нажмите +, чтобы создать заметку.</string>
+    <string name="privacy_shield">ЗАЩИТА КОНФИДЕНЦИАЛЬНОСТИ</string>
+    <string name="on_device">100% Локально</string>
+    <string name="secure_lock">Надежная защита</string>
+    <string name="onboarding_title_1">Добро пожаловать в ClipVault</string>
+    <string name="onboarding_desc_1">Ваш сверхбыстрый и безопасный менеджер буфера обмена.</string>
+    <string name="onboarding_title_2">Автоматический захват</string>
+    <string name="onboarding_desc_2">Автоматически сохраняйте скопированный текст, код, ссылки и цвета.</string>
+    <string name="onboarding_title_3">100% Конфиденциальность</string>
+    <string name="onboarding_desc_3">Данные никогда не покидают устройство. Локальный поиск SQLite.</string>
+    <string name="onboarding_title_4">Разрешения и Уведомления</string>
+    <string name="onboarding_desc_4">Предоставьте доступ к уведомлениям для быстрых действий.</string>
+    <string name="grant_permission">Предоставить доступ</string>
+    <string name="permission_granted">Доступ предоставлен</string>
+    <string name="get_started">Начать</string>
+    <string name="next">Далее</string>
+    <string name="skip">Пропустить</string>
+    <string name="ad_notice">Спонсируемый партнер</string>
+    <string name="ad_support_app">Н ненавязчивая реклама помогает сохранять ClipVault бесплатным</string>
+</resources>

@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">LIVE VAULT</string>
+    <string name="clipboard_history">Clipboard History</string>
+    <string name="items_stored_locally">%1$d items stored locally</string>
+    <string name="search_placeholder">Search clips, code, links...</string>
+    <string name="incognito_active">Incognito Mode Active</string>
+    <string name="incognito_desc">Automatic clipboard saving is paused for privacy.</string>
+    <string name="system_clipboard">SYSTEM CLIPBOARD</string>
+    <string name="auto_synced">Auto-Synced</string>
+    <string name="save">Save</string>
+    <string name="vault_empty">Vault is Empty</string>
+    <string name="empty_hint">Copy text anywhere on Android to auto-capture, or tap + to create custom snippets.</string>
+    <string name="privacy_shield">PRIVACY SHIELD</string>
+    <string name="on_device">100% On-Device</string>
+    <string name="secure_lock">Secure Lock</string>
+    <string name="onboarding_title_1">Welcome to ClipVault</string>
+    <string name="onboarding_desc_1">Your ultra-fast, local-first clipboard manager and snippet vault.</string>
+    <string name="onboarding_title_2">Instant Auto-Capture</string>
+    <string name="onboarding_desc_2">Seamlessly capture copied text, code snippets, links, and color codes.</string>
+    <string name="onboarding_title_3">100% On-Device Privacy</string>
+    <string name="onboarding_desc_3">Your clips never leave your device. Indexed locally with SQLite FTS5.</string>
+    <string name="onboarding_title_4">Permissions &amp; Notifications</string>
+    <string name="onboarding_desc_4">Grant notification permissions to receive quick clipboard actions.</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="permission_granted">Permission Granted</string>
+    <string name="get_started">Get Started</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="ad_notice">Sponsored Partner</string>
+    <string name="ad_support_app">Polite ads help keep ClipVault 100% free</string>
+</resources>

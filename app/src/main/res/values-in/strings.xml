@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">BRANKAS LANGSUNG</string>
+    <string name="clipboard_history">Riwayat Papan Ketik</string>
+    <string name="items_stored_locally">%1$d item tersimpan secara lokal</string>
+    <string name="search_placeholder">Cari klip, kode, tautan...</string>
+    <string name="incognito_active">Mode Penyamaran Aktif</string>
+    <string name="incognito_desc">Penyimpanan otomatis dihentikan demi privasi.</string>
+    <string name="system_clipboard">PAPAN KETIK SISTEM</string>
+    <string name="auto_synced">Tersinkron Otomatis</string>
+    <string name="save">Simpan</string>
+    <string name="vault_empty">Brankas Kosong</string>
+    <string name="empty_hint">Salin teks di mana saja untuk menyimpan otomatis, atau ketuk + untuk membuat klip baru.</string>
+    <string name="privacy_shield">PELINDUNG PRIVASI</string>
+    <string name="on_device">100% Di Perangkat</string>
+    <string name="secure_lock">Kunci Aman</string>
+    <string name="onboarding_title_1">Selamat Datang di ClipVault</string>
+    <string name="onboarding_desc_1">Manajer papan ketik super cepat dan teraman di perangkat Anda.</string>
+    <string name="onboarding_title_2">Tangkapan Otomatis</string>
+    <string name="onboarding_desc_2">Menangkap teks, kode, tautan, dan kode warna yang disalin di latar belakang.</string>
+    <string name="onboarding_title_3">Privasi 100% Lokal</string>
+    <string name="onboarding_desc_3">Data Anda tidak pernah meninggalkan perangkat. Diindeks lokal dengan SQLite.</string>
+    <string name="onboarding_title_4">Izin &amp; Notifikasi</string>
+    <string name="onboarding_desc_4">Berikan izin notifikasi untuk tindakan cepat saat menyalin teks.</string>
+    <string name="grant_permission">Berikan Izin</string>
+    <string name="permission_granted">Izin Diberikan</string>
+    <string name="get_started">Mulai</string>
+    <string name="next">Lanjut</string>
+    <string name="skip">Lewati</string>
+    <string name="ad_notice">Mitra Sponsor</string>
+    <string name="ad_support_app">Iklan ramah menjaga ClipVault tetap 100% gratis</string>
+</resources>

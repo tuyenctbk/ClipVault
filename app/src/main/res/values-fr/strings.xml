@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">EN DIRECT</string>
+    <string name="clipboard_history">Historique du Presse-papiers</string>
+    <string name="items_stored_locally">%1$d éléments stockés localement</string>
+    <string name="search_placeholder">Rechercher des extraits, du code, des liens...</string>
+    <string name="incognito_active">Mode Incognito Actif</string>
+    <string name="incognito_desc">La sauvegarde automatique est suspendue par confidentialité.</string>
+    <string name="system_clipboard">PRESSE-PAPIERS SYSTÈME</string>
+    <string name="auto_synced">Auto-synchro</string>
+    <string name="save">Enregistrer</string>
+    <string name="vault_empty">Coffre vide</string>
+    <string name="empty_hint">Copiez du texte n\'importe où pour le capturer, ou appuyez sur + pour ajouter un extrait.</string>
+    <string name="privacy_shield">BOUCLIER DE CONFIDENTIALITÉ</string>
+    <string name="on_device">100% Sur l\'appareil</string>
+    <string name="secure_lock">Verrou Sécurisé</string>
+    <string name="onboarding_title_1">Bienvenue sur ClipVault</string>
+    <string name="onboarding_desc_1">Votre gestionnaire de presse-papiers ultra-rapide et local.</string>
+    <string name="onboarding_title_2">Capture Automatique</string>
+    <string name="onboarding_desc_2">Capturez textes, codes, liens et couleurs copiés en arrière-plan.</string>
+    <string name="onboarding_title_3">Privacité 100% Locale</string>
+    <string name="onboarding_desc_3">Vos extraits ne quittent jamais votre appareil. Indexation SQLite.</string>
+    <string name="onboarding_title_4">Autorisations &amp; Notifications</string>
+    <string name="onboarding_desc_4">Accordez l\'accès aux notifications pour des actions rapides.</string>
+    <string name="grant_permission">Accorder l\'autorisation</string>
+    <string name="permission_granted">Autorisation Accordée</string>
+    <string name="get_started">Commencer</string>
+    <string name="next">Suivant</string>
+    <string name="skip">Passer</string>
+    <string name="ad_notice">Sponsorisé</string>
+    <string name="ad_support_app">Des annonces discrètes gardent ClipVault 100% gratuit</string>
+</resources>

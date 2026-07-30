@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">LIVE СХОВИЩЕ</string>
+    <string name="clipboard_history">Історія буфера обміну</string>
+    <string name="items_stored_locally">%1$d елементів збережено локально</string>
+    <string name="search_placeholder">Пошук кліпів, коду, посилань...</string>
+    <string name="incognito_active">Режим інкогніто активний</string>
+    <string name="incognito_desc">Автоматичне збереження буфера обміну призупинено задля конфіденційності.</string>
+    <string name="system_clipboard">СИСТЕМНИЙ БУФЕР ОБМІНУ</string>
+    <string name="auto_synced">Автосинхронізація</string>
+    <string name="save">Зберегти</string>
+    <string name="vault_empty">Сховище порожнє</string>
+    <string name="empty_hint">Скопіюйте текст будь-де для автозбереження або торкніться +, щоб створити фрагмент.</string>
+    <string name="privacy_shield">ЗАХИСТ КОНФІДЕНЦІЙНОСТІ</string>
+    <string name="on_device">100% на пристрої</string>
+    <string name="secure_lock">Надійне блокування</string>
+    <string name="onboarding_title_1">Ласкаво просимо до ClipVault</string>
+    <string name="onboarding_desc_1">Ваш надшвидкий локальний менеджер буфера обміну та сховище фрагментів.</string>
+    <string name="onboarding_title_2">Миттєве автозбереження</string>
+    <string name="onboarding_desc_2">Легко захоплюйте скопійований текст, фрагменти коду, посилання та кольори.</string>
+    <string name="onboarding_title_3">100% локальна конфіденційність</string>
+    <string name="onboarding_desc_3">Ваші кліпи ніколи не покидають пристрій. Індексуються локально за допомогою SQLite.</string>
+    <string name="onboarding_title_4">Дозволи та сповіщення</string>
+    <string name="onboarding_desc_4">Надайте дозвіл на сповіщення для швидких дій з буфером обміну.</string>
+    <string name="grant_permission">Надати дозвіл</string>
+    <string name="permission_granted">Дозвіл надано</string>
+    <string name="get_started">Почати</string>
+    <string name="next">Далі</string>
+    <string name="skip">Пропустити</string>
+    <string name="ad_notice">Спонсорський партнер</string>
+    <string name="ad_support_app">Корисна реклама допомагає підтримувати ClipVault на 100% безкоштовним</string>
+</resources>

@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">LIVE-TRESOR</string>
+    <string name="clipboard_history">Zwischenablage-Verlauf</string>
+    <string name="items_stored_locally">%1$d Elemente lokal gespeichert</string>
+    <string name="search_placeholder">Schnipsel, Code, Links suchen...</string>
+    <string name="incognito_active">Inkognito-Modus aktiv</string>
+    <string name="incognito_desc">Automatische Speicherung aus Datenschutzgründen pausiert.</string>
+    <string name="system_clipboard">SYSTEM-ZWISCHENABLAGE</string>
+    <string name="auto_synced">Auto-synchronisiert</string>
+    <string name="save">Speichern</string>
+    <string name="vault_empty">Tresor ist leer</string>
+    <string name="empty_hint">Kopieren Sie Text an beliebiger Stelle, um ihn automatisch zu erfassen, oder tippen Sie auf +.</string>
+    <string name="privacy_shield">DATENSCHUTZ-SCHILD</string>
+    <string name="on_device">100% auf dem Gerät</string>
+    <string name="secure_lock">Sichere Sperre</string>
+    <string name="onboarding_title_1">Willkommen bei ClipVault</string>
+    <string name="onboarding_desc_1">Ihr blitzschneller, lokaler Zwischenablage-Manager.</string>
+    <string name="onboarding_title_2">Automatische Erfassung</string>
+    <string name="onboarding_desc_2">Nahtloses Erfassen von Text, Code, Links und Farbcodes im Hintergrund.</string>
+    <string name="onboarding_title_3">100% Lokale Privatsphäre</string>
+    <string name="onboarding_desc_3">Ihre Daten verlassen nie Ihr Gerät. Lokal mit SQLite indiziert.</string>
+    <string name="onboarding_title_4">Berechtigungen &amp; Benachrichtigungen</string>
+    <string name="onboarding_desc_4">Gewähren Sie Benachrichtigungen für schnelle Zwischenablage-Aktionen.</string>
+    <string name="grant_permission">Berechtigung erteilen</string>
+    <string name="permission_granted">Berechtigung erteilt</string>
+    <string name="get_started">Loslegen</string>
+    <string name="next">Weiter</string>
+    <string name="skip">Überspringen</string>
+    <string name="ad_notice">Gesponsert</string>
+    <string name="ad_support_app">Dezente Werbung hält ClipVault 100% kostenlos</string>
+</resources>

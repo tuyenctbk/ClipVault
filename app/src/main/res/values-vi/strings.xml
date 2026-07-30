@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">KHO LƯU TRỰC TIẾP</string>
+    <string name="clipboard_history">Lịch sử Khay nhớ tạm</string>
+    <string name="items_stored_locally">Đã lưu cục bộ %1$d mục</string>
+    <string name="search_placeholder">Tìm đoạn văn, mã code, liên kết...</string>
+    <string name="incognito_active">Chế độ Ẩn danh Đang bật</string>
+    <string name="incognito_desc">Tạm dừng tự động lưu để bảo vệ quyền riêng tư.</string>
+    <string name="system_clipboard">KHAY NHỚ TẠM HỆ THỐNG</string>
+    <string name="auto_synced">Đồng bộ tự động</string>
+    <string name="save">Lưu</string>
+    <string name="vault_empty">Kho lưu trữ trống</string>
+    <string name="empty_hint">Sao chép văn bản ở bất kỳ đâu để tự động lưu, hoặc nhấn + để tạo ghi chú mới.</string>
+    <string name="privacy_shield">BẢO VỆ RIÊNG TƯ</string>
+    <string name="on_device">100% Trên thiết bị</string>
+    <string name="secure_lock">Khóa An toàn</string>
+    <string name="onboarding_title_1">Chào mừng đến với ClipVault</string>
+    <string name="onboarding_desc_1">Trình quản lý khay nhớ tạm siêu tốc, bảo mật nội bộ.</string>
+    <string name="onboarding_title_2">Tự động Lưu Nhanh</string>
+    <string name="onboarding_desc_2">Tự động ghi lại văn bản, mã code, liên kết và mã màu đã sao chép.</string>
+    <string name="onboarding_title_3">Bảo mật 100% Cục bộ</string>
+    <string name="onboarding_desc_3">Dữ liệu của bạn không bao giờ rời khỏi máy. Tìm kiếm siêu tốc SQLite.</string>
+    <string name="onboarding_title_4">Quyền &amp; Thông báo</string>
+    <string name="onboarding_desc_4">Cấp quyền thông báo để thao tác nhanh khi sao chép văn bản.</string>
+    <string name="grant_permission">Cấp Quyền Access</string>
+    <string name="permission_granted">Đã Cấp Quyền</string>
+    <string name="get_started">Bắt đầu ngay</string>
+    <string name="next">Tiếp theo</string>
+    <string name="skip">Bỏ qua</string>
+    <string name="ad_notice">Đối tác Tài trợ</string>
+    <string name="ad_support_app">Quảng cáo lịch sự giúp ClipVault luôn miễn phí 100%</string>
+</resources>

@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">CANLI KASA</string>
+    <string name="clipboard_history">Pano Geçmişi</string>
+    <string name="items_stored_locally">%1$d öğe yerel olarak saklandı</string>
+    <string name="search_placeholder">Metin, kod, bağlantı ara...</string>
+    <string name="incognito_active">Gizli Mod Aktif</string>
+    <string name="incognito_desc">Gizlilik için otomatik kaydetme duraklatıldı.</string>
+    <string name="system_clipboard">SİSTEM PANO</string>
+    <string name="auto_synced">Otomatik Senkronize</string>
+    <string name="save">Kaydet</string>
+    <string name="vault_empty">Kasa Boş</string>
+    <string name="empty_hint">Otomatik yakalamak için metni kopyalayın veya + düğmesine dokunun.</string>
+    <string name="privacy_shield">GİZLİLİK KORUMASI</string>
+    <string name="on_device">100% Cihazda</string>
+    <string name="secure_lock">Güvenli Kilit</string>
+    <string name="onboarding_title_1">ClipVault\'a Hoş Geldiniz</string>
+    <string name="onboarding_desc_1">Süper hızlı, yerel odaklı pano yöneticiniz.</string>
+    <string name="onboarding_title_2">Otomatik Yakalama</string>
+    <string name="onboarding_desc_2">Kopyalanan metinleri, kodları, bağlantıları ve renk kodlarını arka planda kaydedin.</string>
+    <string name="onboarding_title_3">100% Yerel Gizlilik</string>
+    <string name="onboarding_desc_3">Verileriniz asla cihazınızdan ayrılmaz. SQLite ile yerel indeksleme.</string>
+    <string name="onboarding_title_4">İzinler ve Bildirimler</string>
+    <string name="onboarding_desc_4">Metin kopyaladığınızda hızlı işlemler için bildirim izni verin.</string>
+    <string name="grant_permission">İzin Ver</string>
+    <string name="permission_granted">İzin Verildi</string>
+    <string name="get_started">Başla</string>
+    <string name="next">İleri</string>
+    <string name="skip">Atla</string>
+    <string name="ad_notice">Sponsorlu Ortak</string>
+    <string name="ad_support_app">Kibar reklamlar ClipVault\'u 100% ücretsiz tutar</string>
+</resources>

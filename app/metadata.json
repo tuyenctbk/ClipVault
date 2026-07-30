@@ -1,0 +1,6 @@
+{
+  "name": "ClipVault",
+  "description": "Lightning-fast local-first clipboard manager and snippet vault with Firebase analytics & crashlytics",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

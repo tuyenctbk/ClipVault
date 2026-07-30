@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">EN VIVO</string>
+    <string name="clipboard_history">Historial del Portapapeles</string>
+    <string name="items_stored_locally">%1$d elementos guardados localmente</string>
+    <string name="search_placeholder">Buscar fragmentos, código, enlaces...</string>
+    <string name="incognito_active">Modo Incógnito Activo</string>
+    <string name="incognito_desc">Guardado automático pausado por privacidad.</string>
+    <string name="system_clipboard">PORTAPAPELES DEL SISTEMA</string>
+    <string name="auto_synced">Auto-sincronizado</string>
+    <string name="save">Guardar</string>
+    <string name="vault_empty">Bóveda vacía</string>
+    <string name="empty_hint">Copia texto en cualquier lugar para capturarlo, o toca + para crear un fragmento.</string>
+    <string name="privacy_shield">PROTECCIÓN DE PRIVACIDAD</string>
+    <string name="on_device">100% En el Dispositivo</string>
+    <string name="secure_lock">Bloqueo Seguro</string>
+    <string name="onboarding_title_1">Bienvenido a ClipVault</string>
+    <string name="onboarding_desc_1">Tu gestor de portapapeles rápido y seguro sin nube.</string>
+    <string name="onboarding_title_2">Captura Automática</string>
+    <string name="onboarding_desc_2">Captura texto, código, enlaces y colores copiados en segundo plano.</string>
+    <string name="onboarding_title_3">Privacidad 100% Local</string>
+    <string name="onboarding_desc_3">Tus datos nunca salen del dispositivo. Indexado localmente con SQLite.</string>
+    <string name="onboarding_title_4">Permisos y Notificaciones</string>
+    <string name="onboarding_desc_4">Otorga permisos de notificación para acciones rápidas al copiar.</string>
+    <string name="grant_permission">Otorgar Permiso</string>
+    <string name="permission_granted">Permiso Concedido</string>
+    <string name="get_started">Comenzar</string>
+    <string name="next">Siguiente</string>
+    <string name="skip">Omitir</string>
+    <string name="ad_notice">Patrocinado</string>
+    <string name="ad_support_app">Los anuncios educados mantienen ClipVault 100% gratis</string>
+</resources>

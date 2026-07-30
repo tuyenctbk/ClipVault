@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">LIVE VALV</string>
+    <string name="clipboard_history">Urklippshistorik</string>
+    <string name="items_stored_locally">%1$d objekt sparade lokalt</string>
+    <string name="search_placeholder">Sök klipp, kod, länkar...</string>
+    <string name="incognito_active">Inkognitoläge aktivt</string>
+    <string name="incognito_desc">Automatisk sparande av urklipp är pausat för integritet.</string>
+    <string name="system_clipboard">SYSTEMURKLIPP</string>
+    <string name="auto_synced">Autosynkad</string>
+    <string name="save">Spara</string>
+    <string name="vault_empty">Valvet är tomt</string>
+    <string name="empty_hint">Kopiera text var som helst för att fånga upp den, eller tryck på + för att skapa ett utsnitt.</string>
+    <string name="privacy_shield">SEKRETESSSKYDD</string>
+    <string name="on_device">100% på enheten</string>
+    <string name="secure_lock">Säker låsning</string>
+    <string name="onboarding_title_1">Välkommen till ClipVault</string>
+    <string name="onboarding_desc_1">Din blixtsnabba, lokala urklippshanterare och utsnittsvalv.</string>
+    <string name="onboarding_title_2">Direkt automatisk fångst</string>
+    <string name="onboarding_desc_2">Fånga kopierad text, kodsnuttar, länkar och färgkoder sömlöst.</string>
+    <string name="onboarding_title_3">100% lokal integritet</string>
+    <string name="onboarding_desc_3">Dina klipp lämnar aldrig din enhet. Indexeras lokalt med SQLite.</string>
+    <string name="onboarding_title_4">Behörigheter &amp; Aviseringar</string>
+    <string name="onboarding_desc_4">Bevilja aviseringstjänster för att få snabba urklippsåtgärder.</string>
+    <string name="grant_permission">Bevilja behörighet</string>
+    <string name="permission_granted">Behörighet beviljad</string>
+    <string name="get_started">Kom igång</string>
+    <string name="next">Nästa</string>
+    <string name="skip">Hoppa över</string>
+    <string name="ad_notice">Sponsrad Partner</string>
+    <string name="ad_support_app">Vänliga annonser håller ClipVault 100% gratis</string>
+</resources>

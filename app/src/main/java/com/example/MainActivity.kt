@@ -1,0 +1,693 @@
+package com.example
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Analytics
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SearchBar
+import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.ClipItem
+import com.example.data.ClipRepository
+import com.example.data.ClipVaultDatabase
+import com.example.ui.ClipVaultViewModel
+import com.example.ui.ClipVaultViewModelFactory
+import com.example.ui.components.CategoryChipGroup
+import com.example.ui.components.ClipCard
+import com.example.ui.components.CodeViewerDialog
+import com.example.ui.components.ColorPreviewDialog
+import com.example.ui.components.PoliteAdBanner
+import com.example.ui.components.QuickCaptureBanner
+import com.example.ui.components.SettingsBottomSheet
+import com.example.ui.components.SnippetEditorDialog
+import com.example.ui.components.VaultStatsBottomSheet
+import com.example.ui.onboarding.OnboardingScreen
+import com.example.ui.theme.AmberPin
+import com.example.ui.theme.CardBackground
+import com.example.ui.theme.CardBorder
+import com.example.ui.theme.ClipVaultTheme
+import com.example.ui.theme.ElectricCyan
+import com.example.ui.theme.OledBlack
+import com.example.ui.theme.TextPrimary
+import com.example.ui.theme.TextSecondary
+import com.example.util.ClipCategory
+import com.example.util.ClipboardHelper
+import com.example.util.FirebaseAndAdManager
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+
+    private val viewModel: ClipVaultViewModel by viewModels {
+        val db = ClipVaultDatabase.getDatabase(applicationContext)
+        val repository = ClipRepository(db.clipDao(), applicationContext)
+        ClipVaultViewModelFactory(repository)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        // Start Clipboard Monitor Service
+        try {
+            val serviceIntent = Intent(this, com.example.util.ClipboardMonitorService::class.java)
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                startForegroundService(serviceIntent)
+            } else {
+                startService(serviceIntent)
+            }
+        } catch (e: Exception) {
+            // Log or ignore
+        }
+
+        // Handle Share Intent from other apps
+        if (intent?.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+            val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)
+            if (!sharedText.isNullOrBlank()) {
+                viewModel.addCustomSnippet(
+                    content = sharedText,
+                    label = "Shared to Vault",
+                    category = "",
+                    isPinned = false,
+                    isSensitive = false
+                )
+            }
+        }
+
+        setContent {
+            ClipVaultTheme {
+                ClipVaultApp(viewModel = viewModel)
+            }
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            viewModel.checkClipboard(applicationContext)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ClipVaultApp(viewModel: ClipVaultViewModel) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // Check onboarding completion status
+    val prefs = remember { context.getSharedPreferences("clipvault_prefs", Context.MODE_PRIVATE) }
+    var showOnboarding by remember { mutableStateOf(!prefs.getBoolean("has_completed_onboarding", false)) }
+
+    LaunchedEffect(Unit) {
+        FirebaseAndAdManager.initialize(context)
+    }
+
+    if (showOnboarding) {
+        OnboardingScreen(
+            onOnboardingFinished = {
+                showOnboarding = false
+            }
+        )
+        return
+    }
+
+    val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
+    val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
+    val incognitoMode by viewModel.incognitoMode.collectAsStateWithLifecycle()
+    val autoCaptureEnabled by viewModel.autoCaptureEnabled.collectAsStateWithLifecycle()
+    val currentClipboard by viewModel.currentSystemClipboard.collectAsStateWithLifecycle()
+    val clips by viewModel.clips.collectAsStateWithLifecycle()
+    val totalCount by viewModel.totalCount.collectAsStateWithLifecycle()
+    val pinnedCount by viewModel.pinnedCount.collectAsStateWithLifecycle()
+
+    // Modals & Dialogs state
+    var activeColorDialogClip by remember { mutableStateOf<ClipItem?>(null) }
+    var activeCodeDialogClip by remember { mutableStateOf<ClipItem?>(null) }
+    var activeEditorClip by remember { mutableStateOf<ClipItem?>(null) }
+    var showNewSnippetEditor by remember { mutableStateOf(false) }
+    var showVaultStatsSheet by remember { mutableStateOf(false) }
+    var showSettingsSheet by remember { mutableStateOf(false) }
+    var searchActive by remember { mutableStateOf(false) }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        containerColor = OledBlack,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(OledBlack)
+                    .padding(top = 36.dp, bottom = 8.dp)
+            ) {
+                // Live Status + Header Action Buttons
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(8.dp)
+                                .clip(CircleShape)
+                                .background(ElectricCyan)
+                        )
+                        Text(
+                            text = "LIVE VAULT",
+                            color = TextSecondary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.sp
+                        )
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // Incognito Mode Toggle
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(CardBackground)
+                                .border(1.dp, CardBorder, CircleShape)
+                                .clickable { viewModel.toggleIncognitoMode() }
+                                .testTag("incognito_toggle_topbar"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = if (incognitoMode) Icons.Filled.VisibilityOff else Icons.Outlined.VisibilityOff,
+                                contentDescription = "Incognito",
+                                tint = if (incognitoMode) AmberPin else TextSecondary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+
+                        // Vault Stats
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(CardBackground)
+                                .border(1.dp, CardBorder, CircleShape)
+                                .clickable { showVaultStatsSheet = true }
+                                .testTag("vault_stats_button_topbar"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Analytics,
+                                contentDescription = "Vault Stats",
+                                tint = TextSecondary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+
+                        // Settings
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(CardBackground)
+                                .border(1.dp, CardBorder, CircleShape)
+                                .clickable { showSettingsSheet = true }
+                                .testTag("settings_button_topbar"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Settings,
+                                contentDescription = "Settings",
+                                tint = TextSecondary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Header Title Section
+                Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "Clipboard ",
+                            color = TextPrimary,
+                            fontSize = 28.sp,
+                            fontWeight = FontWeight.Light
+                        )
+                        Text(
+                            text = "History",
+                            color = ElectricCyan,
+                            fontSize = 28.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    Text(
+                        text = "$totalCount items stored locally",
+                        color = TextSecondary,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Search Bar
+                SearchBar(
+                    query = searchQuery,
+                    onQueryChange = { viewModel.onSearchQueryChange(it) },
+                    onSearch = { searchActive = false },
+                    active = searchActive,
+                    onActiveChange = { searchActive = it },
+                    placeholder = { Text("Search clips, code, links...", color = TextSecondary, fontSize = 13.sp) },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = "Search",
+                            tint = ElectricCyan,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    },
+                    trailingIcon = {
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(onClick = { viewModel.onSearchQueryChange("") }) {
+                                Icon(
+                                    imageVector = Icons.Default.Clear,
+                                    contentDescription = "Clear Search",
+                                    tint = TextSecondary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    },
+                    colors = SearchBarDefaults.colors(
+                        containerColor = CardBackground
+                    ),
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .testTag("search_bar_input")
+                ) {
+                    // Inside active SearchBar overlay: display the real-time filtered clips stream!
+                    if (clips.isEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(OledBlack)
+                                .padding(32.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(64.dp)
+                                        .clip(CircleShape)
+                                        .background(CardBackground)
+                                        .border(1.dp, CardBorder, CircleShape),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.ContentPaste,
+                                        contentDescription = "Empty",
+                                        tint = TextSecondary,
+                                        modifier = Modifier.size(28.dp)
+                                    )
+                                }
+                                Text(
+                                    text = if (searchQuery.isNotEmpty()) "No clips matching '$searchQuery'" else "Search clips...",
+                                    color = TextPrimary,
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(OledBlack),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                        ) {
+                            items(clips, key = { it.id }) { clip ->
+                                ClipCard(
+                                    clip = clip,
+                                    onCopy = {
+                                        viewModel.copyClipToClipboard(clip)
+                                        scope.launch {
+                                            snackbarHostState.showSnackbar("Copied clip back to clipboard")
+                                        }
+                                    },
+                                    onTogglePin = { viewModel.togglePin(clip) },
+                                    onDelete = { viewModel.deleteClip(clip) },
+                                    onSmartAction = {
+                                        when (clip.category) {
+                                            "LINK" -> ClipboardHelper.openUrl(context, clip.content)
+                                            "EMAIL" -> ClipboardHelper.composeEmail(context, clip.content)
+                                            "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
+                                            "COLOR" -> activeColorDialogClip = clip
+                                            "CODE", "JSON" -> activeCodeDialogClip = clip
+                                            else -> activeEditorClip = clip
+                                        }
+                                    },
+                                    onCardClick = {
+                                        if (clip.category == "COLOR") {
+                                            activeColorDialogClip = clip
+                                        } else if (clip.category == "CODE" || clip.category == "JSON") {
+                                            activeCodeDialogClip = clip
+                                        } else {
+                                            activeEditorClip = clip
+                                        }
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Category Chips
+                CategoryChipGroup(
+                    selectedCategory = selectedCategory,
+                    onCategorySelected = { viewModel.onCategorySelect(it) }
+                )
+            }
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { showNewSnippetEditor = true },
+                containerColor = ElectricCyan,
+                contentColor = OledBlack,
+                shape = CircleShape,
+                modifier = Modifier.testTag("add_snippet_fab")
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "New Snippet",
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(OledBlack)
+        ) {
+            // Quick Capture System Clipboard Banner
+            QuickCaptureBanner(
+                currentClipboard = currentClipboard,
+                incognitoMode = incognitoMode,
+                autoCaptureEnabled = autoCaptureEnabled,
+                onSaveToVault = {
+                    viewModel.saveCurrentClipboardToVault()
+                    scope.launch {
+                        snackbarHostState.showSnackbar("Clipboard saved to ClipVault")
+                    }
+                }
+            )
+
+            // Clips Stream List
+            if (clips.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(64.dp)
+                                .clip(CircleShape)
+                                .background(CardBackground)
+                                .border(1.dp, CardBorder, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.ContentPaste,
+                                contentDescription = "Empty",
+                                tint = TextSecondary,
+                                modifier = Modifier.size(28.dp)
+                            )
+                        }
+                        Text(
+                            text = if (searchQuery.isNotEmpty()) "No clips matching '$searchQuery'" else "Vault is Empty",
+                            color = TextPrimary,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "Copy text anywhere on Android to auto-capture, or tap + to create custom snippets.",
+                            color = TextSecondary,
+                            fontSize = 13.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 80.dp)
+                ) {
+                    items(clips, key = { it.id }) { clip ->
+                        ClipCard(
+                            clip = clip,
+                            onCopy = {
+                                viewModel.copyClipToClipboard(clip)
+                                scope.launch {
+                                    snackbarHostState.showSnackbar("Copied clip back to clipboard")
+                                }
+                            },
+                            onTogglePin = { viewModel.togglePin(clip) },
+                            onDelete = { viewModel.deleteClip(clip) },
+                            onSmartAction = {
+                                when (clip.category) {
+                                    "LINK" -> ClipboardHelper.openUrl(context, clip.content)
+                                    "EMAIL" -> ClipboardHelper.composeEmail(context, clip.content)
+                                    "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
+                                    "COLOR" -> activeColorDialogClip = clip
+                                    "CODE", "JSON" -> activeCodeDialogClip = clip
+                                    else -> activeEditorClip = clip
+                                }
+                            },
+                            onCardClick = {
+                                if (clip.category == "COLOR") {
+                                    activeColorDialogClip = clip
+                                } else if (clip.category == "CODE" || clip.category == "JSON") {
+                                    activeCodeDialogClip = clip
+                                } else {
+                                    activeEditorClip = clip
+                                }
+                            }
+                        )
+                    }
+
+                    item {
+                        PoliteAdBanner()
+                    }
+
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp)
+                                .clip(RoundedCornerShape(20.dp))
+                                .background(CardBackground)
+                                .border(1.dp, CardBorder, RoundedCornerShape(20.dp))
+                                .padding(horizontal = 20.dp, vertical = 14.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column {
+                                    Text(
+                                        text = "PRIVACY SHIELD",
+                                        color = TextSecondary,
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 0.5.sp
+                                    )
+                                    Text(
+                                        text = "100% On-Device",
+                                        color = ElectricCyan,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .width(1.dp)
+                                        .height(24.dp)
+                                        .background(CardBorder)
+                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "Secure Lock",
+                                        color = TextSecondary,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .size(16.dp)
+                                            .clip(CircleShape)
+                                            .background(com.example.ui.theme.NeonMint.copy(alpha = 0.2f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(6.dp)
+                                                .clip(CircleShape)
+                                                .background(com.example.ui.theme.NeonMint)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Dialogs & Sheets
+    activeColorDialogClip?.let { clip ->
+        ColorPreviewDialog(
+            clip = clip,
+            onDismiss = { activeColorDialogClip = null }
+        )
+    }
+
+    activeCodeDialogClip?.let { clip ->
+        CodeViewerDialog(
+            clip = clip,
+            onDismiss = { activeCodeDialogClip = null }
+        )
+    }
+
+    if (showNewSnippetEditor || activeEditorClip != null) {
+        SnippetEditorDialog(
+            initialClip = activeEditorClip,
+            onSave = { content, label, category, isPinned, isSensitive ->
+                if (activeEditorClip != null) {
+                    val updated = activeEditorClip!!.copy(
+                        content = content,
+                        label = label,
+                        category = category,
+                        isPinned = isPinned,
+                        isSensitive = isSensitive
+                    )
+                    viewModel.updateClip(updated)
+                } else {
+                    viewModel.addCustomSnippet(content, label, category, isPinned, isSensitive)
+                }
+                activeEditorClip = null
+                showNewSnippetEditor = false
+            },
+            onDismiss = {
+                activeEditorClip = null
+                showNewSnippetEditor = false
+            }
+        )
+    }
+
+    if (showVaultStatsSheet) {
+        VaultStatsBottomSheet(
+            clips = clips,
+            totalCount = totalCount,
+            pinnedCount = pinnedCount,
+            onExportJson = { viewModel.exportVaultJson() },
+            onClearUnpinned = { viewModel.clearUnpinned() },
+            onDismiss = { showVaultStatsSheet = false }
+        )
+    }
+
+    if (showSettingsSheet) {
+        SettingsBottomSheet(
+            incognitoMode = incognitoMode,
+            autoCaptureEnabled = autoCaptureEnabled,
+            onToggleIncognito = { viewModel.toggleIncognitoMode() },
+            onToggleAutoCapture = { viewModel.toggleAutoCapture() },
+            onClearAllData = { viewModel.clearAll() },
+            onDismiss = { showSettingsSheet = false }
+        )
+    }
+}

@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">लाइव वॉल्ट</string>
+    <string name="clipboard_history">क्लिपबोर्ड इतिहास</string>
+    <string name="items_stored_locally">%1$d आइटम स्थानीय रूप से सहेजे गए</string>
+    <string name="search_placeholder">क्लिप, कोड, लिंक खोजें...</string>
+    <string name="incognito_active">इंकॉग्निटो मोड सक्रिय</string>
+    <string name="incognito_desc">गोपनीयता के लिए स्वचालित सहेजना रोक दिया गया है।</string>
+    <string name="system_clipboard">सिस्टम क्लिपबोर्ड</string>
+    <string name="auto_synced">स्वतः सिंक</string>
+    <string name="save">सहेजें</string>
+    <string name="vault_empty">वॉल्ट खाली है</string>
+    <string name="empty_hint">स्वचालित कैप्चर के लिए कहीं भी टेक्स्ट कॉपी करें, या नया स्निपेट बनाने के लिए + दबाएं।</string>
+    <string name="privacy_shield">गोपनीयता शील्ड</string>
+    <string name="on_device">100% डिवाइस पर</string>
+    <string name="secure_lock">सुरक्षित लॉक</string>
+    <string name="onboarding_title_1">ClipVault में आपका स्वागत है</string>
+    <string name="onboarding_desc_1">आपका तेज़ और सुरक्षित क्लिपबोर्ड मैनेजर।</string>
+    <string name="onboarding_title_2">ऑटो-कैप्चर</string>
+    <string name="onboarding_desc_2">कॉपी किए गए टेक्स्ट, कोड, लिंक और रंग कोड स्वतः कैप्चर करें।</string>
+    <string name="onboarding_title_3">100% स्थानीय गोपनीयता</string>
+    <string name="onboarding_desc_3">आपका डेटा कभी आपके डिवाइस से बाहर नहीं जाता। SQLite के साथ इंडेक्स।</string>
+    <string name="onboarding_title_4">अनुमतियां और सूचनाएं</string>
+    <string name="onboarding_desc_4">त्वरित क्लिपबोर्ड कार्यों के लिए सूचना अनुमति दें।</string>
+    <string name="grant_permission">अनुमति दें</string>
+    <string name="permission_granted">अनुमति दी गई</string>
+    <string name="get_started">शुरू करें</string>
+    <string name="next">आगे</string>
+    <string name="skip">छोड़ें</string>
+    <string name="ad_notice">प्रायोजित साथी</string>
+    <string name="ad_support_app">विनम्र विज्ञापन ClipVault को 100% मुफ़्त रखने में मदद करते हैं</string>
+</resources>

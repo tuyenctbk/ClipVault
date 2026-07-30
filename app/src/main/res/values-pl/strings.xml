@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">LIVE SEJF</string>
+    <string name="clipboard_history">Historia schowka</string>
+    <string name="items_stored_locally">%1$d elementów zapisanych lokalnie</string>
+    <string name="search_placeholder">Szukaj klipów, kodu, linków...</string>
+    <string name="incognito_active">Tryb incognito aktywny</string>
+    <string name="incognito_desc">Automatyczne zapisywanie schowka jest wstrzymane dla prywatności.</string>
+    <string name="system_clipboard">SCHOWEK SYSTEMOWY</string>
+    <string name="auto_synced">Automatyczna synchronizacja</string>
+    <string name="save">Zapisz</string>
+    <string name="vault_empty">Sejf jest pusty</string>
+    <string name="empty_hint">Skopiuj tekst w dowolnym miejscu, aby go przechwycić, lub dotknij +, aby utworzyć fragment.</string>
+    <string name="privacy_shield">TARCZA PRYWATNOŚCI</string>
+    <string name="on_device">100% na urządzeniu</string>
+    <string name="secure_lock">Bezpieczna blokada</string>
+    <string name="onboarding_title_1">Witaj w ClipVault</string>
+    <string name="onboarding_desc_1">Twój superszybki, lokalny menedżer schowka i sejf fragmentów.</string>
+    <string name="onboarding_title_2">Błyskawiczne przechwytywanie</string>
+    <string name="onboarding_desc_2">Płynnie przechwytuj skopiowany tekst, fragmenty kodu, linki i kolory.</string>
+    <string name="onboarding_title_3">100% prywatności</string>
+    <string name="onboarding_desc_3">Twoje klipy nigdy nie opuszczają urządzenia. Indeksowane lokalnie.</string>
+    <string name="onboarding_title_4">Uprawnienia i powiadomienia</string>
+    <string name="onboarding_desc_4">Przyznaj uprawnienia do powiadomień, aby korzystać z szybkich akcji.</string>
+    <string name="grant_permission">Przyznaj uprawnienie</string>
+    <string name="permission_granted">Uprawnienie przyznane</string>
+    <string name="get_started">Rozpocznij</string>
+    <string name="next">Dalej</string>
+    <string name="skip">Pomiń</string>
+    <string name="ad_notice">Sponsorowany Partner</string>
+    <string name="ad_support_app">Reklamy pomagają utrzymać ClipVault w 100% za darmo</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "ClipVault",
+  "description": "Minimalist smart clipboard history manager and text snippet vault with instant search and OLED dark theme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">IN TEMPO REALE</string>
+    <string name="clipboard_history">Cronologia Appunti</string>
+    <string name="items_stored_locally">%1$d elementi salvati localmente</string>
+    <string name="search_placeholder">Cerca snippet, codice, link...</string>
+    <string name="incognito_active">Modalità Incognito Attiva</string>
+    <string name="incognito_desc">Salvataggio automatico sospeso per la privacy.</string>
+    <string name="system_clipboard">APPUNTI DI SISTEMA</string>
+    <string name="auto_synced">Auto-sincronizzato</string>
+    <string name="save">Salva</string>
+    <string name="vault_empty">La cassaforte è vuota</string>
+    <string name="empty_hint">Copia testo ovunque per catturarlo automaticamente, o premi + per crearne uno.</string>
+    <string name="privacy_shield">PROTEZIONE PRIVACY</string>
+    <string name="on_device">100% Sul Dispositivo</string>
+    <string name="secure_lock">Blocco Sicuro</string>
+    <string name="onboarding_title_1">Benvenuto in ClipVault</string>
+    <string name="onboarding_desc_1">Il tuo gestore appunti ultra-veloce e completamente locale.</string>
+    <string name="onboarding_title_2">Cattura Automatica</string>
+    <string name="onboarding_desc_2">Cattura testi, codici, link e colori copiati in background.</string>
+    <string name="onboarding_title_3">Privacy 100% Locale</string>
+    <string name="onboarding_desc_3">I tuoi dati non lasciano mai il dispositivo. Indicizzato con SQLite.</string>
+    <string name="onboarding_title_4">Autorizzazioni &amp; Notifiche</string>
+    <string name="onboarding_desc_4">Concedi i permessi di notifica per azioni rapide.</string>
+    <string name="grant_permission">Concedi Permesso</string>
+    <string name="permission_granted">Permesso Concesso</string>
+    <string name="get_started">Inizia</string>
+    <string name="next">Avanti</string>
+    <string name="skip">Salta</string>
+    <string name="ad_notice">Sponsorizzato</string>
+    <string name="ad_support_app">Annunci discreti mantengono ClipVault 100% gratuito</string>
+</resources>

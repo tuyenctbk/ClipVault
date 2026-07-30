@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">实时剪贴库</string>
+    <string name="clipboard_history">剪贴板历史记录</string>
+    <string name="items_stored_locally">本地已存储 %1$d 项</string>
+    <string name="search_placeholder">搜索片段、代码、链接...</string>
+    <string name="incognito_active">无痕模式已启用</string>
+    <string name="incognito_desc">为保护隐私，已暂停自动保存剪贴板。</string>
+    <string name="system_clipboard">系统剪贴板</string>
+    <string name="auto_synced">已自动同步</string>
+    <string name="save">保存</string>
+    <string name="vault_empty">剪贴库为空</string>
+    <string name="empty_hint">在任意位置复制文本即可自动捕获，或点击 + 创建自定义代码片段。</string>
+    <string name="privacy_shield">隐私安全防护</string>
+    <string name="on_device">100% 本地处理</string>
+    <string name="secure_lock">安全加密锁</string>
+    <string name="onboarding_title_1">欢迎使用 ClipVault</string>
+    <string name="onboarding_desc_1">极速、本地优先的剪贴板管理器与代码片段库。</string>
+    <string name="onboarding_title_2">自动捕获剪贴板</string>
+    <string name="onboarding_desc_2">无缝记录复制的文本、代码片段、网址和颜色代码。</string>
+    <string name="onboarding_title_3">100% 本地隐私安全</string>
+    <string name="onboarding_desc_3">您的剪贴记录绝不出设备。基于 SQLite FTS5 本地索引。</string>
+    <string name="onboarding_title_4">权限与通知</string>
+    <string name="onboarding_desc_4">授予通知权限以便在复制时使用快捷操作。</string>
+    <string name="grant_permission">授予权限</string>
+    <string name="permission_granted">已获得权限</string>
+    <string name="get_started">立即体验</string>
+    <string name="next">下一步</string>
+    <string name="skip">跳过</string>
+    <string name="ad_notice">赞助商</string>
+    <string name="ad_support_app">礼貌非打扰式广告支持 ClipVault 保持 100% 免费</string>
+</resources>

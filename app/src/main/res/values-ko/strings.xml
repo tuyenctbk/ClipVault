@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">라이브 금고</string>
+    <string name="clipboard_history">클립보드 기록</string>
+    <string name="items_stored_locally">%1$d개 항목 로컬 저장됨</string>
+    <string name="search_placeholder">스니펫, 코드, 링크 검색...</string>
+    <string name="incognito_active">시크릿 모드 활성화</string>
+    <string name="incognito_desc">개인정보 보호를 위해 자동 저장이 일시 중지되었습니다.</string>
+    <string name="system_clipboard">시스템 클립보드</string>
+    <string name="auto_synced">자동 동기화됨</string>
+    <string name="save">저장</string>
+    <string name="vault_empty">금고가 비어 있습니다</string>
+    <string name="empty_hint">텍스트를 복사하면 자동으로 수집되며, + 버튼으로 맞춤 스니펫을 생성할 수 있습니다.</string>
+    <string name="privacy_shield">개인정보 보호 실드</string>
+    <string name="on_device">100% 온디바이스</string>
+    <string name="secure_lock">보안 잠금</string>
+    <string name="onboarding_title_1">ClipVault에 오신 것을 환영합니다</string>
+    <string name="onboarding_desc_1">초고속 로컬 중심 클립보드 관리자 및 스니펫 금고.</string>
+    <string name="onboarding_title_2">즉시 자동 캡처</string>
+    <string name="onboarding_desc_2">복사한 텍스트, 코드, 링크, 색상 코드를 백그라운드에서 자동 수집합니다.</string>
+    <string name="onboarding_title_3">100% 온디바이스 프라이버시</string>
+    <string name="onboarding_desc_3">클립보드 데이터가 기기 밖으로 나가지 않습니다. SQLite 기반 로컬 색인.</string>
+    <string name="onboarding_title_4">권한 및 알림 설정</string>
+    <string name="onboarding_desc_4">복사 작업의 빠른 처리를 위해 알림 권한을 허용해 주세요.</string>
+    <string name="grant_permission">권한 허용</string>
+    <string name="permission_granted">권한 허용됨</string>
+    <string name="get_started">시작하기</string>
+    <string name="next">다음</string>
+    <string name="skip">건너뛰기</string>
+    <string name="ad_notice">후원 파트너</string>
+    <string name="ad_support_app">정중한 광고로 ClipVault를 무료로 유지합니다</string>
+</resources>

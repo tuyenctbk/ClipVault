@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">ライブ保管庫</string>
+    <string name="clipboard_history">クリップボード履歴</string>
+    <string name="items_stored_locally">%1$d 件の項目をローカルに保存</string>
+    <string name="search_placeholder">スニペット、コード、リンクを検索...</string>
+    <string name="incognito_active">シークレットモード有効</string>
+    <string name="incognito_desc">プライバシー保護のため自動保存を一時停止中。</string>
+    <string name="system_clipboard">システムクリップボード</string>
+    <string name="auto_synced">自動同期済み</string>
+    <string name="save">保存</string>
+    <string name="vault_empty">保管庫は空です</string>
+    <string name="empty_hint">テキストをコピーすると自動的にキャプチャされます。+ ボタンで手動追加も可能。</string>
+    <string name="privacy_shield">プライバシーシールド</string>
+    <string name="on_device">100% 端末内処理</string>
+    <string name="secure_lock">セキュアロック</string>
+    <string name="onboarding_title_1">ClipVaultへようこそ</string>
+    <string name="onboarding_desc_1">高速でローカル完結型のクリップボードマネージャー。</string>
+    <string name="onboarding_title_2">自動キャプチャ</string>
+    <string name="onboarding_desc_2">コピーしたテキスト、コード、リンク、カラーコードを自動記録。</string>
+    <string name="onboarding_title_3">100%ローカルのプライバシー</string>
+    <string name="onboarding_desc_3">データは外部に送信されません。SQLiteで高速ローカル検索。</string>
+    <string name="onboarding_title_4">権限と通知</string>
+    <string name="onboarding_desc_4">クリップボード操作のクイックアクション用に通知権限を許可します。</string>
+    <string name="grant_permission">権限を許可</string>
+    <string name="permission_granted">権限許可済み</string>
+    <string name="get_started">始める</string>
+    <string name="next">次へ</string>
+    <string name="skip">スキップ</string>
+    <string name="ad_notice">スポンサー</string>
+    <string name="ad_support_app">控えめな広告によりClipVaultを無料で利用できます</string>
+</resources>

@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="live_vault">خزينة مباشرة</string>
+    <string name="clipboard_history">سجل الحافظة</string>
+    <string name="items_stored_locally">تم حفظ %1$d عنصر محلياً</string>
+    <string name="search_placeholder">بحث في النصوص، الأكواد، الروابط...</string>
+    <string name="incognito_active">وضع التصفح الخفي نشط</string>
+    <string name="incognito_desc">تم إيقاف الحفظ التلقائي مؤقتًا للحفاظ على الخصوصية.</string>
+    <string name="system_clipboard">حافظة النظام</string>
+    <string name="auto_synced">مزامنة تلقائية</string>
+    <string name="save">حفظ</string>
+    <string name="vault_empty">الخزينة فارغة</string>
+    <string name="empty_hint">انسخ أي نص في أي مكان للحفظ التلقائي، أو انقر على + لإضافة نص جديد.</string>
+    <string name="privacy_shield">درع الخصوصية</string>
+    <string name="on_device">100% على الجهاز</string>
+    <string name="secure_lock">قفل آمن</string>
+    <string name="onboarding_title_1">مرحباً بك في ClipVault</string>
+    <string name="onboarding_desc_1">مدير الحافظة الفائق السرعة والآمن تماماً على جهازك.</string>
+    <string name="onboarding_title_2">الالتقاط التلقائي</string>
+    <string name="onboarding_desc_2">التقاط النصوص والرموز البرمجية والروابط والألوان المنسوخة تلقائياً.</string>
+    <string name="onboarding_title_3">خصوصية محليّة 100%</string>
+    <string name="onboarding_desc_3">بياناتك لا تغادر جهازك أبداً. مفهرسة محلياً عبر SQLite.</string>
+    <string name="onboarding_title_4">الأذونات والإشعارات</string>
+    <string name="onboarding_desc_4">امنيح إذن الإشعارات لتلقي إجراءات سريعة عند النسخ.</string>
+    <string name="grant_permission">منح الإذن</string>
+    <string name="permission_granted">تم منح الإذن</string>
+    <string name="get_started">ابدأ الآن</string>
+    <string name="next">التالي</string>
+    <string name="skip">تخطي</string>
+    <string name="ad_notice">شريك راعي</string>
+    <string name="ad_support_app">الإعلانات غير المزعجة تساعد في إبقاء ClipVault مجانياً 100%</string>
+</resources>
