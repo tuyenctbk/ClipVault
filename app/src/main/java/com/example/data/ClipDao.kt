@@ -17,6 +17,12 @@ interface ClipDao {
     @Query("SELECT * FROM clips WHERE content LIKE '%' || :query || '%' OR label LIKE '%' || :query || '%' ORDER BY isPinned DESC, timestamp DESC")
     fun searchClips(query: String): Flow<List<ClipItem>>
 
+    @Query("SELECT * FROM clips WHERE category = :category AND (content LIKE '%' || :query || '%' OR label LIKE '%' || :query || '%') ORDER BY isPinned DESC, timestamp DESC")
+    fun searchClipsWithCategory(query: String, category: String): Flow<List<ClipItem>>
+
+    @Query("SELECT * FROM clips WHERE isPinned = 1 AND (content LIKE '%' || :query || '%' OR label LIKE '%' || :query || '%') ORDER BY timestamp DESC")
+    fun searchPinnedClips(query: String): Flow<List<ClipItem>>
+
     @Query("SELECT * FROM clips WHERE category = :category ORDER BY isPinned DESC, timestamp DESC")
     fun getClipsByCategory(category: String): Flow<List<ClipItem>>
 

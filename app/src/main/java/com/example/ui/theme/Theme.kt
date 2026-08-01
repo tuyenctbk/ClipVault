@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -13,19 +14,26 @@ import androidx.core.view.WindowCompat
 private val OledColorScheme = darkColorScheme(
     primary = ElectricCyan,
     onPrimary = OledBlack,
-    primaryContainer = CardBackground,
+    primaryContainer = Color(0xFF00363A),
     onPrimaryContainer = ElectricCyan,
     secondary = NeonMint,
     onSecondary = OledBlack,
+    secondaryContainer = Color(0xFF003816),
+    onSecondaryContainer = NeonMint,
     tertiary = AmberPin,
     onTertiary = OledBlack,
+    tertiaryContainer = Color(0xFF3E2700),
+    onTertiaryContainer = AmberPin,
     background = OledBlack,
     onBackground = TextPrimary,
-    surface = DarkSurface,
+    surface = OledBlack,
     onSurface = TextPrimary,
     surfaceVariant = CardBackground,
     onSurfaceVariant = TextSecondary,
+    surfaceContainer = DarkSurface,
+    surfaceContainerHigh = CardBackground,
     outline = CardBorder,
+    outlineVariant = Color(0x33FFFFFF),
     error = CoralRed,
     onError = OledBlack
 )

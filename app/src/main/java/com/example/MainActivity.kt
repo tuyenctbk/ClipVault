@@ -1,5 +1,7 @@
 package com.example
 
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,9 +11,11 @@ import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import java.util.Calendar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,7 +64,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import android.content.Context
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -150,7 +153,76 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+fun getGroupHeader(timestamp: Long, isPinned: Boolean): String {
+    if (isPinned) return "Pinned"
+
+    val now = Calendar.getInstance()
+    val itemCal = Calendar.getInstance().apply { timeInMillis = timestamp }
+
+    val nowYear = now.get(Calendar.YEAR)
+    val nowDayOfYear = now.get(Calendar.DAY_OF_YEAR)
+
+    val itemYear = itemCal.get(Calendar.YEAR)
+    val itemDayOfYear = itemCal.get(Calendar.DAY_OF_YEAR)
+
+    if (nowYear == itemYear && nowDayOfYear == itemDayOfYear) {
+        return "Today"
+    }
+
+    val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
+    if (yesterday.get(Calendar.YEAR) == itemYear && yesterday.get(Calendar.DAY_OF_YEAR) == itemDayOfYear) {
+        return "Yesterday"
+    }
+
+    val diffMillis = now.timeInMillis - timestamp
+    val diffDays = diffMillis / (1000 * 60 * 60 * 24)
+    if (diffDays < 7) {
+        return "This Week"
+    }
+    if (diffDays < 30) {
+        return "This Month"
+    }
+
+    return "Older"
+}
+
+@Composable
+fun DateGroupHeader(title: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(OledBlack)
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .clip(CircleShape)
+                    .background(ElectricCyan)
+            )
+            Text(
+                text = title.uppercase(),
+                color = ElectricCyan,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.sp
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(1.dp)
+                    .background(CardBorder.copy(alpha = 0.5f))
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun ClipVaultApp(viewModel: ClipVaultViewModel) {
     val context = LocalContext.current
@@ -182,6 +254,10 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
     val clips by viewModel.clips.collectAsStateWithLifecycle()
     val totalCount by viewModel.totalCount.collectAsStateWithLifecycle()
     val pinnedCount by viewModel.pinnedCount.collectAsStateWithLifecycle()
+
+    val groupedClips = remember(clips) {
+        clips.groupBy { getGroupHeader(it.timestamp, it.isPinned) }
+    }
 
     // Modals & Dialogs state
     var activeColorDialogClip by remember { mutableStateOf<ClipItem?>(null) }
@@ -323,7 +399,7 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                     onSearch = { searchActive = false },
                     active = searchActive,
                     onActiveChange = { searchActive = it },
-                    placeholder = { Text("Search clips, code, links...", color = TextSecondary, fontSize = 13.sp) },
+                    placeholder = { Text(stringResource(R.string.search_placeholder), color = TextSecondary, fontSize = 13.sp) },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Default.Search,
@@ -396,37 +472,42 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                                 .background(OledBlack),
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
                         ) {
-                            items(clips, key = { it.id }) { clip ->
-                                ClipCard(
-                                    clip = clip,
-                                    onCopy = {
-                                        viewModel.copyClipToClipboard(clip)
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar("Copied clip back to clipboard")
+                            groupedClips.forEach { (header, itemsInGroup) ->
+                                stickyHeader(key = "search_header_$header") {
+                                    DateGroupHeader(title = header)
+                                }
+                                items(itemsInGroup, key = { it.id }) { clip ->
+                                    ClipCard(
+                                        clip = clip,
+                                        onCopy = {
+                                            viewModel.copyClipToClipboard(clip)
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar("Copied clip back to clipboard")
+                                            }
+                                        },
+                                        onTogglePin = { viewModel.togglePin(clip) },
+                                        onDelete = { viewModel.deleteClip(clip) },
+                                        onSmartAction = {
+                                            when (clip.category) {
+                                                "LINK" -> ClipboardHelper.openUrl(context, clip.content)
+                                                "EMAIL" -> ClipboardHelper.composeEmail(context, clip.content)
+                                                "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
+                                                "COLOR" -> activeColorDialogClip = clip
+                                                "CODE", "JSON" -> activeCodeDialogClip = clip
+                                                else -> activeEditorClip = clip
+                                            }
+                                        },
+                                        onCardClick = {
+                                            if (clip.category == "COLOR") {
+                                                activeColorDialogClip = clip
+                                            } else if (clip.category == "CODE" || clip.category == "JSON") {
+                                                activeCodeDialogClip = clip
+                                            } else {
+                                                activeEditorClip = clip
+                                            }
                                         }
-                                    },
-                                    onTogglePin = { viewModel.togglePin(clip) },
-                                    onDelete = { viewModel.deleteClip(clip) },
-                                    onSmartAction = {
-                                        when (clip.category) {
-                                            "LINK" -> ClipboardHelper.openUrl(context, clip.content)
-                                            "EMAIL" -> ClipboardHelper.composeEmail(context, clip.content)
-                                            "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
-                                            "COLOR" -> activeColorDialogClip = clip
-                                            "CODE", "JSON" -> activeCodeDialogClip = clip
-                                            else -> activeEditorClip = clip
-                                        }
-                                    },
-                                    onCardClick = {
-                                        if (clip.category == "COLOR") {
-                                            activeColorDialogClip = clip
-                                        } else if (clip.category == "CODE" || clip.category == "JSON") {
-                                            activeCodeDialogClip = clip
-                                        } else {
-                                            activeEditorClip = clip
-                                        }
-                                    }
-                                )
+                                    )
+                                }
                             }
                         }
                     }
@@ -522,37 +603,42 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 80.dp)
                 ) {
-                    items(clips, key = { it.id }) { clip ->
-                        ClipCard(
-                            clip = clip,
-                            onCopy = {
-                                viewModel.copyClipToClipboard(clip)
-                                scope.launch {
-                                    snackbarHostState.showSnackbar("Copied clip back to clipboard")
+                    groupedClips.forEach { (header, itemsInGroup) ->
+                        stickyHeader(key = "header_$header") {
+                            DateGroupHeader(title = header)
+                        }
+                        items(itemsInGroup, key = { it.id }) { clip ->
+                            ClipCard(
+                                clip = clip,
+                                onCopy = {
+                                    viewModel.copyClipToClipboard(clip)
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar("Copied clip back to clipboard")
+                                    }
+                                },
+                                onTogglePin = { viewModel.togglePin(clip) },
+                                onDelete = { viewModel.deleteClip(clip) },
+                                onSmartAction = {
+                                    when (clip.category) {
+                                        "LINK" -> ClipboardHelper.openUrl(context, clip.content)
+                                        "EMAIL" -> ClipboardHelper.composeEmail(context, clip.content)
+                                        "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
+                                        "COLOR" -> activeColorDialogClip = clip
+                                        "CODE", "JSON" -> activeCodeDialogClip = clip
+                                        else -> activeEditorClip = clip
+                                    }
+                                },
+                                onCardClick = {
+                                    if (clip.category == "COLOR") {
+                                        activeColorDialogClip = clip
+                                    } else if (clip.category == "CODE" || clip.category == "JSON") {
+                                        activeCodeDialogClip = clip
+                                    } else {
+                                        activeEditorClip = clip
+                                    }
                                 }
-                            },
-                            onTogglePin = { viewModel.togglePin(clip) },
-                            onDelete = { viewModel.deleteClip(clip) },
-                            onSmartAction = {
-                                when (clip.category) {
-                                    "LINK" -> ClipboardHelper.openUrl(context, clip.content)
-                                    "EMAIL" -> ClipboardHelper.composeEmail(context, clip.content)
-                                    "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
-                                    "COLOR" -> activeColorDialogClip = clip
-                                    "CODE", "JSON" -> activeCodeDialogClip = clip
-                                    else -> activeEditorClip = clip
-                                }
-                            },
-                            onCardClick = {
-                                if (clip.category == "COLOR") {
-                                    activeColorDialogClip = clip
-                                } else if (clip.category == "CODE" || clip.category == "JSON") {
-                                    activeCodeDialogClip = clip
-                                } else {
-                                    activeEditorClip = clip
-                                }
-                            }
-                        )
+                            )
+                        }
                     }
 
                     item {

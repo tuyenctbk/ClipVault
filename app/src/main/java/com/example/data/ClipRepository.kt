@@ -46,6 +46,22 @@ class ClipRepository(
         }
     }
 
+    fun searchClipsWithCategory(query: String, categoryName: String): Flow<List<ClipItem>> {
+        return if (query.isBlank()) {
+            clipDao.getClipsByCategory(categoryName)
+        } else {
+            clipDao.searchClipsWithCategory(query, categoryName)
+        }
+    }
+
+    fun searchPinnedClips(query: String): Flow<List<ClipItem>> {
+        return if (query.isBlank()) {
+            clipDao.getPinnedClips()
+        } else {
+            clipDao.searchPinnedClips(query)
+        }
+    }
+
     fun getClipsByCategory(category: ClipCategory): Flow<List<ClipItem>> {
         return when (category) {
             ClipCategory.ALL -> clipDao.getAllClips()

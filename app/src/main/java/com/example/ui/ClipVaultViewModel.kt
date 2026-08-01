@@ -55,7 +55,11 @@ class ClipVaultViewModel(private val repository: ClipRepository) : ViewModel() {
         Pair(query, category)
     }.flatMapLatest { (query, category) ->
         if (query.isNotBlank()) {
-            repository.searchClips(query)
+            when (category) {
+                ClipCategory.ALL -> repository.searchClips(query)
+                ClipCategory.PINNED -> repository.searchPinnedClips(query)
+                else -> repository.searchClipsWithCategory(query, category.name)
+            }
         } else {
             repository.getClipsByCategory(category)
         }
