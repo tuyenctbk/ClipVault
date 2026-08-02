@@ -11,6 +11,7 @@ enum class ClipCategory(val label: String) {
     EMAIL("Email"),
     PHONE("Phone"),
     JSON("JSON"),
+    IMAGE("Image"),
     TEXT("Text")
 }
 

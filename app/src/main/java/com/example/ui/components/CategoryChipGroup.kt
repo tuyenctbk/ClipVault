@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.ShortText
 import androidx.compose.material.icons.filled.ViewList
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -107,5 +108,6 @@ fun getCategoryIcon(category: com.example.util.ClipCategory): ImageVector? {
         com.example.util.ClipCategory.PHONE -> Icons.Default.Phone
         com.example.util.ClipCategory.JSON -> Icons.Default.IntegrationInstructions
         com.example.util.ClipCategory.TEXT -> Icons.Default.ShortText
+        com.example.util.ClipCategory.IMAGE -> Icons.Default.Image
     }
 }

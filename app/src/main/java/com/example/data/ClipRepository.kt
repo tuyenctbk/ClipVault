@@ -169,4 +169,43 @@ class ClipRepository(
         sb.append("]")
         return sb.toString()
     }
+
+    suspend fun importClipsFromJson(jsonStr: String): Int {
+        var importCount = 0
+        try {
+            val jsonArray = org.json.JSONArray(jsonStr)
+            for (i in 0 until jsonArray.length()) {
+                val obj = jsonArray.getJSONObject(i)
+                val content = obj.optString("content", "").trim()
+                if (content.isEmpty()) continue
+
+                // Check if already exists in DB
+                val existing = clipDao.findByContent(content)
+                if (existing == null) {
+                    val category = obj.optString("category", ClipClassifier.classify(content).name)
+                    val isPinned = obj.optBoolean("isPinned", false)
+                    val label = obj.optString("label", "")
+                    val sourceApp = obj.optString("sourceApp", "Imported Backup")
+                    val timestamp = obj.optLong("timestamp", System.currentTimeMillis())
+
+                    val clip = ClipItem(
+                        content = content,
+                        category = category,
+                        isPinned = isPinned,
+                        isSensitive = false,
+                        timestamp = timestamp,
+                        copyCount = 1,
+                        label = label,
+                        sourceApp = sourceApp
+                    )
+                    clipDao.insertClip(clip)
+                    importCount++
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            throw e
+        }
+        return importCount
+    }
 }

@@ -185,7 +185,7 @@ fun SnippetEditorDialog(
                         .testTag("save_snippet_dialog_button"),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Save Snippet to Vault", fontWeight = FontWeight.Bold, color = OledBlack)
+                    Text("Save Snippet to Vault", fontWeight = FontWeight.Bold)
                 }
             }
         }

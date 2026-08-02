@@ -70,9 +70,12 @@ import com.example.ui.theme.TagJsonColor
 import com.example.ui.theme.TagLinkColor
 import com.example.ui.theme.TagPhoneColor
 import com.example.ui.theme.TagTextColor
+import com.example.ui.theme.TagImageColor
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import com.example.util.ClipCategory
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import com.example.util.ClipClassifier
 import com.example.util.ClipboardHelper
 import kotlinx.coroutines.delay
@@ -284,6 +287,34 @@ fun ClipCard(
                         modifier = Modifier.padding(vertical = 2.dp)
                     )
                 }
+                ClipCategory.IMAGE -> {
+                    val bitmap = remember(clip.content) {
+                        try {
+                            android.graphics.BitmapFactory.decodeFile(clip.content)
+                        } catch (e: Exception) {
+                            null
+                        }
+                    }
+                    if (bitmap != null) {
+                        androidx.compose.foundation.Image(
+                            bitmap = bitmap.asImageBitmap(),
+                            contentDescription = "Shared Image",
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(180.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .border(1.dp, CardBorder, RoundedCornerShape(16.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                    } else {
+                        Text(
+                            text = "[Image File Missing or Unreadable]",
+                            color = CoralRed,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
                 else -> {
                     Text(
                         text = clip.content,
@@ -339,7 +370,13 @@ fun ClipCard(
 
                     // Share Button
                     IconButton(
-                        onClick = { ClipboardHelper.shareText(context, clip.content) },
+                        onClick = {
+                            if (categoryEnum == ClipCategory.IMAGE) {
+                                ClipboardHelper.shareImage(context, clip.content)
+                            } else {
+                                ClipboardHelper.shareText(context, clip.content)
+                            }
+                        },
                         modifier = Modifier
                             .size(32.dp)
                             .testTag("share_button_${clip.id}")
@@ -414,6 +451,7 @@ private fun getCategoryAccentColor(category: ClipCategory): Color {
         ClipCategory.EMAIL -> TagEmailColor
         ClipCategory.PHONE -> TagPhoneColor
         ClipCategory.JSON -> TagJsonColor
+        ClipCategory.IMAGE -> TagImageColor
         else -> TagTextColor
     }
 }
@@ -424,5 +462,6 @@ private fun getSmartActionIcon(category: ClipCategory) = when (category) {
     ClipCategory.PHONE -> Icons.Default.Phone
     ClipCategory.COLOR -> Icons.Default.ColorLens
     ClipCategory.CODE, ClipCategory.JSON -> Icons.Default.Code
+    ClipCategory.IMAGE -> Icons.Default.Launch
     else -> null
 }

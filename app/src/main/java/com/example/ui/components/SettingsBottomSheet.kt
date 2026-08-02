@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -51,6 +52,8 @@ import com.example.ui.theme.TextSecondary
 fun SettingsBottomSheet(
     incognitoMode: Boolean,
     autoCaptureEnabled: Boolean,
+    themeMode: String,
+    onThemeChange: (String) -> Unit,
     onToggleIncognito: () -> Unit,
     onToggleAutoCapture: () -> Unit,
     onClearAllData: () -> Unit,
@@ -103,6 +106,50 @@ fun SettingsBottomSheet(
                 checked = incognitoMode,
                 onCheckedChange = { onToggleIncognito() }
             )
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Setting Item: Appearance Theme
+            Text(
+                text = "Appearance Theme",
+                color = TextPrimary,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listOf(
+                    "SYSTEM" to "System",
+                    "LIGHT" to "Light",
+                    "DARK" to "Dark"
+                ).forEach { (mode, label) ->
+                    val isSelected = themeMode == mode
+                    Button(
+                        onClick = { onThemeChange(mode) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(40.dp)
+                            .testTag("theme_btn_$mode"),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isSelected) ElectricCyan else OledBlack,
+                            contentColor = if (isSelected) OledBlack else TextPrimary
+                        ),
+                        shape = RoundedCornerShape(10.dp),
+                        border = if (isSelected) null else androidx.compose.foundation.BorderStroke(1.dp, CardBorder),
+                        contentPadding = PaddingValues(0.dp)
+                    ) {
+                        Text(
+                            text = label,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 

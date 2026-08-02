@@ -36,8 +36,22 @@ class ClipVaultViewModel(private val repository: ClipRepository) : ViewModel() {
     private val _autoCaptureEnabled = MutableStateFlow(prefs.getBoolean("auto_capture_enabled", true))
     val autoCaptureEnabled: StateFlow<Boolean> = _autoCaptureEnabled.asStateFlow()
 
+    private val _themeMode = MutableStateFlow(prefs.getString("theme_mode", "SYSTEM") ?: "SYSTEM")
+    val themeMode: StateFlow<String> = _themeMode.asStateFlow()
+
     private val _currentSystemClipboard = MutableStateFlow<String?>(null)
     val currentSystemClipboard: StateFlow<String?> = _currentSystemClipboard.asStateFlow()
+
+    private val _shareNotification = MutableStateFlow<String?>(null)
+    val shareNotification: StateFlow<String?> = _shareNotification.asStateFlow()
+
+    fun showShareNotification(message: String) {
+        _shareNotification.value = message
+    }
+
+    fun clearShareNotification() {
+        _shareNotification.value = null
+    }
 
     val totalCount: StateFlow<Int> = repository.clipCount.stateIn(
         scope = viewModelScope,
@@ -95,6 +109,11 @@ class ClipVaultViewModel(private val repository: ClipRepository) : ViewModel() {
         _autoCaptureEnabled.value = newValue
         prefs.edit().putBoolean("auto_capture_enabled", newValue).apply()
         repository.syncService()
+    }
+
+    fun setThemeMode(mode: String) {
+        _themeMode.value = mode
+        prefs.edit().putString("theme_mode", mode).apply()
     }
 
     fun checkClipboard(context: Context) {
@@ -177,6 +196,15 @@ class ClipVaultViewModel(private val repository: ClipRepository) : ViewModel() {
 
     fun exportVaultJson(): String {
         return repository.exportVaultToJson(clips.value)
+    }
+
+    suspend fun importBackup(jsonStr: String): Result<Int> {
+        return try {
+            val count = repository.importClipsFromJson(jsonStr)
+            Result.success(count)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 }
 

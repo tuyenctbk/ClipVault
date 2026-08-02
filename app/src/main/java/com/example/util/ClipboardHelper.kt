@@ -7,6 +7,8 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import com.example.data.ClipItem
+import androidx.core.content.FileProvider
+import java.io.File
 
 object ClipboardHelper {
 
@@ -89,6 +91,49 @@ object ClipboardHelper {
             context.startActivity(shareIntent)
         } catch (e: Exception) {
             Toast.makeText(context, "Share failed", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun shareImage(context: Context, filePath: String) {
+        try {
+            val file = File(filePath)
+            val uri = FileProvider.getUriForFile(
+                context,
+                "com.example.clipvault.fileprovider",
+                file
+            )
+            val sendIntent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_STREAM, uri)
+                type = "image/*"
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            val shareIntent = Intent.createChooser(sendIntent, "Share image via").apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            context.startActivity(shareIntent)
+        } catch (e: Exception) {
+            Toast.makeText(context, "Share image failed", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun viewImage(context: Context, filePath: String) {
+        try {
+            val file = File(filePath)
+            val uri = FileProvider.getUriForFile(
+                context,
+                "com.example.clipvault.fileprovider",
+                file
+            )
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "image/*")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(context, "Cannot open image", Toast.LENGTH_SHORT).show()
         }
     }
 

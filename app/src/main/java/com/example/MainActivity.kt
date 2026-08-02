@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,6 +45,7 @@ import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -99,6 +101,11 @@ import com.example.util.ClipCategory
 import com.example.util.ClipboardHelper
 import com.example.util.FirebaseAndAdManager
 import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import android.net.Uri
+import java.io.File
 
 class MainActivity : ComponentActivity() {
 
@@ -125,22 +132,90 @@ class MainActivity : ComponentActivity() {
         }
 
         // Handle Share Intent from other apps
-        if (intent?.action == Intent.ACTION_SEND && intent.type == "text/plain") {
-            val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)
-            if (!sharedText.isNullOrBlank()) {
-                viewModel.addCustomSnippet(
-                    content = sharedText,
-                    label = "Shared to Vault",
-                    category = "",
-                    isPinned = false,
-                    isSensitive = false
-                )
-            }
-        }
+        intent?.let { handleSendIntent(it) }
 
         setContent {
-            ClipVaultTheme {
+            val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+            ClipVaultTheme(themeMode = themeMode) {
                 ClipVaultApp(viewModel = viewModel)
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleSendIntent(intent)
+    }
+
+    private fun handleSendIntent(intent: Intent) {
+        val action = intent.action
+        val type = intent.type ?: return
+
+        if (Intent.ACTION_SEND == action) {
+            if (type.startsWith("text/")) {
+                val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)
+                if (!sharedText.isNullOrBlank()) {
+                    viewModel.addCustomSnippet(
+                        content = sharedText,
+                        label = "Shared to Vault",
+                        category = "",
+                        isPinned = false,
+                        isSensitive = false
+                    )
+                    viewModel.showShareNotification("Saved shared text to vault!")
+                }
+            } else if (type.startsWith("image/")) {
+                val imageUri = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                }
+                if (imageUri != null) {
+                    saveSharedImage(imageUri)
+                }
+            }
+        }
+    }
+
+    private fun saveSharedImage(uri: Uri) {
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val contentResolver = applicationContext.contentResolver
+                contentResolver.openInputStream(uri)?.use { inputStream ->
+                    val imagesDir = File(applicationContext.filesDir, "images")
+                    if (!imagesDir.exists()) {
+                        imagesDir.mkdirs()
+                    }
+                    val fileName = "shared_image_${System.currentTimeMillis()}.jpg"
+                    val file = File(imagesDir, fileName)
+                    file.outputStream().use { outputStream ->
+                        inputStream.copyTo(outputStream)
+                    }
+
+                    // Save to Room Database as a custom ClipItem with category = "IMAGE"
+                    val path = file.absolutePath
+                    viewModel.addCustomSnippet(
+                        content = path,
+                        label = "Shared Image",
+                        category = "IMAGE",
+                        isPinned = false,
+                        isSensitive = false
+                    )
+                    withContext(Dispatchers.Main) {
+                        viewModel.showShareNotification("Saved shared image to vault!")
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                withContext(Dispatchers.Main) {
+                    android.widget.Toast.makeText(
+                        applicationContext,
+                        "Failed to import shared image",
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
     }
@@ -233,8 +308,17 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
     val prefs = remember { context.getSharedPreferences("clipvault_prefs", Context.MODE_PRIVATE) }
     var showOnboarding by remember { mutableStateOf(!prefs.getBoolean("has_completed_onboarding", false)) }
 
+    val shareNotification by viewModel.shareNotification.collectAsStateWithLifecycle()
+
     LaunchedEffect(Unit) {
         FirebaseAndAdManager.initialize(context)
+    }
+
+    LaunchedEffect(shareNotification) {
+        shareNotification?.let {
+            snackbarHostState.showSnackbar(it)
+            viewModel.clearShareNotification()
+        }
     }
 
     if (showOnboarding) {
@@ -250,6 +334,7 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
     val incognitoMode by viewModel.incognitoMode.collectAsStateWithLifecycle()
     val autoCaptureEnabled by viewModel.autoCaptureEnabled.collectAsStateWithLifecycle()
+    val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val currentClipboard by viewModel.currentSystemClipboard.collectAsStateWithLifecycle()
     val clips by viewModel.clips.collectAsStateWithLifecycle()
     val totalCount by viewModel.totalCount.collectAsStateWithLifecycle()
@@ -390,7 +475,7 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                     )
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 // Search Bar
                 SearchBar(
@@ -399,6 +484,7 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                     onSearch = { searchActive = false },
                     active = searchActive,
                     onActiveChange = { searchActive = it },
+                    windowInsets = WindowInsets(0, 0, 0, 0),
                     placeholder = { Text(stringResource(R.string.search_placeholder), color = TextSecondary, fontSize = 13.sp) },
                     leadingIcon = {
                         Icon(
@@ -494,6 +580,7 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                                                 "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
                                                 "COLOR" -> activeColorDialogClip = clip
                                                 "CODE", "JSON" -> activeCodeDialogClip = clip
+                                                "IMAGE" -> ClipboardHelper.viewImage(context, clip.content)
                                                 else -> activeEditorClip = clip
                                             }
                                         },
@@ -502,6 +589,8 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                                                 activeColorDialogClip = clip
                                             } else if (clip.category == "CODE" || clip.category == "JSON") {
                                                 activeCodeDialogClip = clip
+                                            } else if (clip.category == "IMAGE") {
+                                                ClipboardHelper.viewImage(context, clip.content)
                                             } else {
                                                 activeEditorClip = clip
                                             }
@@ -525,8 +614,8 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { showNewSnippetEditor = true },
-                containerColor = ElectricCyan,
-                contentColor = OledBlack,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = CircleShape,
                 modifier = Modifier.testTag("add_snippet_fab")
             ) {
@@ -625,6 +714,7 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                                         "PHONE" -> ClipboardHelper.dialPhone(context, clip.content)
                                         "COLOR" -> activeColorDialogClip = clip
                                         "CODE", "JSON" -> activeCodeDialogClip = clip
+                                        "IMAGE" -> ClipboardHelper.viewImage(context, clip.content)
                                         else -> activeEditorClip = clip
                                     }
                                 },
@@ -633,6 +723,8 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
                                         activeColorDialogClip = clip
                                     } else if (clip.category == "CODE" || clip.category == "JSON") {
                                         activeCodeDialogClip = clip
+                                    } else if (clip.category == "IMAGE") {
+                                        ClipboardHelper.viewImage(context, clip.content)
                                     } else {
                                         activeEditorClip = clip
                                     }
@@ -761,6 +853,7 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
             totalCount = totalCount,
             pinnedCount = pinnedCount,
             onExportJson = { viewModel.exportVaultJson() },
+            onImportJson = { jsonStr -> viewModel.importBackup(jsonStr) },
             onClearUnpinned = { viewModel.clearUnpinned() },
             onDismiss = { showVaultStatsSheet = false }
         )
@@ -770,6 +863,8 @@ fun ClipVaultApp(viewModel: ClipVaultViewModel) {
         SettingsBottomSheet(
             incognitoMode = incognitoMode,
             autoCaptureEnabled = autoCaptureEnabled,
+            themeMode = themeMode,
+            onThemeChange = { viewModel.setThemeMode(it) },
             onToggleIncognito = { viewModel.toggleIncognitoMode() },
             onToggleAutoCapture = { viewModel.toggleAutoCapture() },
             onClearAllData = { viewModel.clearAll() },
