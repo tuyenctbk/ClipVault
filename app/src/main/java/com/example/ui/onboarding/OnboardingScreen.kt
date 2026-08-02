@@ -58,6 +58,7 @@ import com.example.ui.theme.CardBorder
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.NeonMint
 import com.example.ui.theme.OledBlack
+import com.example.ui.theme.ButtonContentColor
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import com.example.util.FirebaseAndAdManager
@@ -276,7 +277,7 @@ fun OnboardingScreen(
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = ElectricCyan,
-                    contentColor = OledBlack
+                    contentColor = ButtonContentColor
                 ),
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
@@ -292,13 +293,13 @@ fun OnboardingScreen(
                         text = if (currentPage == pages.size - 1) stringResource(R.string.get_started) else stringResource(R.string.next),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        color = OledBlack
+                        color = ButtonContentColor
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
                         imageVector = Icons.Default.ArrowForward,
                         contentDescription = null,
-                        tint = OledBlack,
+                        tint = ButtonContentColor,
                         modifier = Modifier.size(18.dp)
                     )
                 }

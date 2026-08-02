@@ -40,27 +40,27 @@ private val OledColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF00838F),             // Deep Teal / Cyan
+    primary = Color(0xFF007791),             // Rich Deep Teal
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFE0F7FA),    // Light Cyan container
-    onPrimaryContainer = Color(0xFF006064),
-    secondary = Color(0xFF2E7D32),           // Forest Green
+    primaryContainer = Color(0xFFE0F7FA),
+    onPrimaryContainer = Color(0xFF004D61),
+    secondary = Color(0xFF1B5E20),           // Forest Green
     onSecondary = Color(0xFFFFFFFF),
     secondaryContainer = Color(0xFFE8F5E9),
-    onSecondaryContainer = Color(0xFF1B5E20),
-    tertiary = Color(0xFFD84315),            // Rust/Amber Orange
+    onSecondaryContainer = Color(0xFF0A3A0E),
+    tertiary = Color(0xFFC2410C),            // Rust Orange
     onTertiary = Color(0xFFFFFFFF),
     tertiaryContainer = Color(0xFFFBE9E7),
-    onTertiaryContainer = Color(0xFFD84315),
-    background = Color(0xFFF8F9FA),          // Off-white / Clean background
-    onBackground = Color(0xFF111827),        // Deep Grey/Black
+    onTertiaryContainer = Color(0xFF8C2300),
+    background = Color(0xFFF9FAFB),          // Clean soft background
+    onBackground = Color(0xFF111827),
     surface = Color(0xFFFFFFFF),             // Pure white cards
     onSurface = Color(0xFF111827),
-    surfaceVariant = Color(0xFFF3F4F6),      // Light neutral container
-    onSurfaceVariant = Color(0xFF4B5563),    // Medium gray text
-    outline = Color(0xFFE5E7EB),             // Light border
-    outlineVariant = Color(0xFFD1D5DB),
-    error = Color(0xFFC62828),
+    surfaceVariant = Color(0xFFF3F4F6),
+    onSurfaceVariant = Color(0xFF374151),
+    outline = Color(0xFFD1D5DB),
+    outlineVariant = Color(0xFF9CA3AF),
+    error = Color(0xFFDC2626),
     onError = Color(0xFFFFFFFF)
 )
 
@@ -84,6 +84,7 @@ fun ClipVaultTheme(
         textPrimaryState.value = RawTextPrimary
         textSecondaryState.value = RawTextSecondary
         textMutedState.value = RawTextMuted
+        buttonContentColorState.value = Color(0xFF000000)
 
         electricCyanState.value = RawElectricCyan
         electricCyanDimState.value = RawElectricCyanDim
@@ -91,37 +92,38 @@ fun ClipVaultTheme(
         amberPinState.value = RawAmberPin
         coralRedState.value = RawCoralRed
 
-        tagLinkColorState.value = Color(0xFF40C4FF)
-        tagColorColorState.value = Color(0xFFFF4081)
-        tagCodeColorState.value = Color(0xFF7C4DFF)
-        tagEmailColorState.value = Color(0xFF00E676)
-        tagPhoneColorState.value = Color(0xFFFF9100)
-        tagJsonColorState.value = Color(0xFFEEFF41)
-        tagImageColorState.value = Color(0xFFE040FB)
-        tagTextColorState.value = Color(0xFFB0BEC5)
+        tagLinkColorState.value = Color(0xFF38BDF8)
+        tagColorColorState.value = Color(0xFFF43F5E)
+        tagCodeColorState.value = Color(0xFFA78BFA)
+        tagEmailColorState.value = Color(0xFF34D399)
+        tagPhoneColorState.value = Color(0xFFFB923C)
+        tagJsonColorState.value = Color(0xFFFACC15)
+        tagImageColorState.value = Color(0xFFE879F9)
+        tagTextColorState.value = Color(0xFF94A3B8)
     } else {
-        oledBlackState.value = Color(0xFFF8F9FA)
-        darkSurfaceState.value = Color(0xFFF0F2F5)
+        oledBlackState.value = Color(0xFFF9FAFB)
+        darkSurfaceState.value = Color(0xFFF3F4F6)
         cardBackgroundState.value = Color(0xFFFFFFFF)
         cardBorderState.value = Color(0xFFE5E7EB)
         textPrimaryState.value = Color(0xFF111827)
         textSecondaryState.value = Color(0xFF4B5563)
         textMutedState.value = Color(0xFF9CA3AF)
+        buttonContentColorState.value = Color(0xFFFFFFFF)
 
-        electricCyanState.value = Color(0xFF00838F) // Deep Teal / Cyan
-        electricCyanDimState.value = Color(0xFF006064)
-        neonMintState.value = Color(0xFF2E7D32) // Forest Green
-        amberPinState.value = Color(0xFFD84315) // Rust Orange
-        coralRedState.value = Color(0xFFC62828) // Deep Red
+        electricCyanState.value = Color(0xFF007791)
+        electricCyanDimState.value = Color(0xFF005F73)
+        neonMintState.value = Color(0xFF1B5E20)
+        amberPinState.value = Color(0xFFC2410C)
+        coralRedState.value = Color(0xFFB91C1C)
 
-        tagLinkColorState.value = Color(0xFF0288D1)
-        tagColorColorState.value = Color(0xFFC2185B)
-        tagCodeColorState.value = Color(0xFF512DA8)
-        tagEmailColorState.value = Color(0xFF388E3C)
-        tagPhoneColorState.value = Color(0xFFF57C00)
-        tagJsonColorState.value = Color(0xFFAFB42B)
-        tagImageColorState.value = Color(0xFFC51162)
-        tagTextColorState.value = Color(0xFF455A64)
+        tagLinkColorState.value = Color(0xFF0284C7)
+        tagColorColorState.value = Color(0xFFBE123C)
+        tagCodeColorState.value = Color(0xFF6D28D9)
+        tagEmailColorState.value = Color(0xFF15803D)
+        tagPhoneColorState.value = Color(0xFFC2410C)
+        tagJsonColorState.value = Color(0xFFA16207)
+        tagImageColorState.value = Color(0xFF86198F)
+        tagTextColorState.value = Color(0xFF334155)
     }
 
     val colorScheme = if (darkTheme) OledColorScheme else LightColorScheme

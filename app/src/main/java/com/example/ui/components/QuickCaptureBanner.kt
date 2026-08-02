@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.AmberPin
 import com.example.ui.theme.CardBackground
+import com.example.ui.theme.ButtonContentColor
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.OledBlack
 import com.example.ui.theme.TextPrimary
@@ -133,7 +134,7 @@ fun QuickCaptureBanner(
                     onClick = onSaveToVault,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = ElectricCyan,
-                        contentColor = OledBlack
+                        contentColor = ButtonContentColor
                     ),
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.testTag("save_clipboard_button")

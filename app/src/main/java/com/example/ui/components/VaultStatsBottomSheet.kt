@@ -57,6 +57,7 @@ import com.example.ui.theme.CoralRed
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.NeonMint
 import com.example.ui.theme.OledBlack
+import com.example.ui.theme.ButtonContentColor
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import com.example.util.ClipboardHelper
@@ -148,7 +149,7 @@ fun VaultStatsBottomSheet(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = ElectricCyan,
-                        contentColor = OledBlack
+                        contentColor = ButtonContentColor
                     ),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
@@ -159,8 +160,8 @@ fun VaultStatsBottomSheet(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Download, contentDescription = "Export", tint = OledBlack)
-                        Text("Export Vault Backup (JSON)", fontWeight = FontWeight.Bold, color = OledBlack)
+                        Icon(imageVector = Icons.Default.Download, contentDescription = "Export", tint = ButtonContentColor)
+                        Text("Export Vault Backup (JSON)", fontWeight = FontWeight.Bold, color = ButtonContentColor)
                     }
                 }
 
@@ -170,7 +171,7 @@ fun VaultStatsBottomSheet(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = NeonMint,
-                        contentColor = OledBlack
+                        contentColor = ButtonContentColor
                     ),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
@@ -181,8 +182,8 @@ fun VaultStatsBottomSheet(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Upload, contentDescription = "Import", tint = OledBlack)
-                        Text("Import Vault Backup (JSON)", fontWeight = FontWeight.Bold, color = OledBlack)
+                        Icon(imageVector = Icons.Default.Upload, contentDescription = "Import", tint = ButtonContentColor)
+                        Text("Import Vault Backup (JSON)", fontWeight = FontWeight.Bold, color = ButtonContentColor)
                     }
                 }
 
@@ -281,7 +282,7 @@ fun VaultStatsBottomSheet(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = CoralRed,
-                                contentColor = OledBlack
+                                contentColor = ButtonContentColor
                             )
                         ) {
                             Text("Purge History", fontWeight = FontWeight.Bold)
@@ -415,7 +416,7 @@ fun VaultStatsBottomSheet(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = ElectricCyan,
-                                contentColor = OledBlack
+                                contentColor = ButtonContentColor
                             )
                         ) {
                             Text("Restore", fontWeight = FontWeight.Bold, fontSize = 12.sp)

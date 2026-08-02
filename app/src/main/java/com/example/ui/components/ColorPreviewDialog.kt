@@ -41,6 +41,7 @@ import com.example.ui.theme.CardBorder
 import com.example.ui.theme.CodeTypography
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.OledBlack
+import com.example.ui.theme.ButtonContentColor
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import com.example.util.ClipClassifier
@@ -131,7 +132,7 @@ fun ColorPreviewDialog(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = ElectricCyan,
-                        contentColor = OledBlack
+                        contentColor = ButtonContentColor
                     ),
                     modifier = Modifier
                         .fillMaxWidth()

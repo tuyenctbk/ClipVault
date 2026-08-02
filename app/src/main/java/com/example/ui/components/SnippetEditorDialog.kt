@@ -39,6 +39,7 @@ import com.example.ui.theme.AmberPin
 import com.example.ui.theme.CardBackground
 import com.example.ui.theme.CardBorder
 import com.example.ui.theme.CoralRed
+import com.example.ui.theme.ButtonContentColor
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.OledBlack
 import com.example.ui.theme.TextPrimary
@@ -178,7 +179,7 @@ fun SnippetEditorDialog(
                     enabled = content.isNotBlank(),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = ElectricCyan,
-                        contentColor = OledBlack
+                        contentColor = ButtonContentColor
                     ),
                     modifier = Modifier
                         .fillMaxWidth()

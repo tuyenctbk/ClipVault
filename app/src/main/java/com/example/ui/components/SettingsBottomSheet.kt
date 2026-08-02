@@ -44,6 +44,7 @@ import com.example.ui.theme.CardBorder
 import com.example.ui.theme.CoralRed
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.OledBlack
+import com.example.ui.theme.ButtonContentColor
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
@@ -136,7 +137,7 @@ fun SettingsBottomSheet(
                             .testTag("theme_btn_$mode"),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = if (isSelected) ElectricCyan else OledBlack,
-                            contentColor = if (isSelected) OledBlack else TextPrimary
+                            contentColor = if (isSelected) ButtonContentColor else TextPrimary
                         ),
                         shape = RoundedCornerShape(10.dp),
                         border = if (isSelected) null else androidx.compose.foundation.BorderStroke(1.dp, CardBorder),
@@ -248,7 +249,7 @@ fun SettingsBottomSheet(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = CoralRed,
-                                contentColor = OledBlack
+                                contentColor = ButtonContentColor
                             )
                         ) {
                             Text("Wipe History", fontWeight = FontWeight.Bold)

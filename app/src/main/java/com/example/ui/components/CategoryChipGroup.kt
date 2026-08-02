@@ -39,6 +39,7 @@ import com.example.ui.theme.CardBackground
 import com.example.ui.theme.CardBorder
 import com.example.ui.theme.ElectricCyan
 import com.example.ui.theme.OledBlack
+import com.example.ui.theme.ButtonContentColor
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
@@ -60,7 +61,7 @@ fun CategoryChipGroup(
             val icon = getCategoryIcon(category)
 
             val backgroundColor = if (isSelected) ElectricCyan else CardBackground
-            val contentColor = if (isSelected) OledBlack else TextSecondary
+            val contentColor = if (isSelected) ButtonContentColor else TextSecondary
             val borderColor = if (isSelected) ElectricCyan else CardBorder
 
             Box(

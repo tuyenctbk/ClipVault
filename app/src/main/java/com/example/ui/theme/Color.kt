@@ -11,6 +11,7 @@ val cardBorderState = mutableStateOf(Color(0x1AFFFFFF))
 val textPrimaryState = mutableStateOf(Color(0xFFF0F4F8))
 val textSecondaryState = mutableStateOf(Color(0xFF9E9E9E))
 val textMutedState = mutableStateOf(Color(0xFF616161))
+val buttonContentColorState = mutableStateOf(Color(0xFF000000))
 
 // Dynamic accents states
 val electricCyanState = mutableStateOf(Color(0xFF00E5FF))
@@ -37,6 +38,7 @@ val CardBorder: Color get() = cardBorderState.value
 val TextPrimary: Color get() = textPrimaryState.value
 val TextSecondary: Color get() = textSecondaryState.value
 val TextMuted: Color get() = textMutedState.value
+val ButtonContentColor: Color get() = buttonContentColorState.value
 
 val ElectricCyan: Color get() = electricCyanState.value
 val ElectricCyanDim: Color get() = electricCyanDimState.value
