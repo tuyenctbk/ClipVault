@@ -28,6 +28,13 @@ object FirebaseAndAdManager {
 
     fun initialize(context: Context) {
         try {
+            val resId = context.resources.getIdentifier("google_app_id", "string", context.packageName)
+            if (resId == 0) {
+                Log.i(TAG, "google-services.json not configured. Skipping Firebase initialization.")
+                fetchRemoteConfigDefaults()
+                return
+            }
+
             Log.d(TAG, "Initializing Firebase Remote Config & Analytics...")
             firebaseAnalytics = FirebaseAnalytics.getInstance(context)
             
@@ -49,7 +56,7 @@ object FirebaseAndAdManager {
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Error initializing Firebase: ${e.message}")
+            Log.d(TAG, "Firebase not available: ${e.message}")
             fetchRemoteConfigDefaults()
         }
     }
