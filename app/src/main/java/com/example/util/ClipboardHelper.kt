@@ -129,7 +129,7 @@ object ClipboardHelper {
             val intent = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(uri, "image/*")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)
         } catch (e: Exception) {

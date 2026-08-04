@@ -116,6 +116,10 @@ class ClipRepository(
         }
     }
 
+    suspend fun insertClip(clip: ClipItem): Long {
+        return clipDao.insertClip(clip)
+    }
+
     suspend fun togglePin(clip: ClipItem) {
         val updated = clip.copy(isPinned = !clip.isPinned)
         clipDao.updateClip(updated)

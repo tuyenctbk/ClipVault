@@ -50,8 +50,8 @@ interface ClipDao {
     @Query("DELETE FROM clips")
     suspend fun clearAllClips()
 
-    @Query("UPDATE clips SET copyCount = copyCount + 1, timestamp = :timestamp WHERE id = :id")
-    suspend fun recordCopyAction(id: Long, timestamp: Long = System.currentTimeMillis())
+    @Query("UPDATE clips SET copyCount = copyCount + 1 WHERE id = :id")
+    suspend fun recordCopyAction(id: Long)
 
     @Query("SELECT COUNT(*) FROM clips")
     fun getClipCount(): Flow<Int>

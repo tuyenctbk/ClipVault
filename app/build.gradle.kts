@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
@@ -13,6 +14,12 @@ android {
   namespace = "com.example"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
+  // Load signing secrets from local.properties (gitignored — never committed)
+  val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { this.load(it) }
+  }
+
   defaultConfig {
     applicationId = "com.soloprono.clipvault"
     minSdk = 24
@@ -25,11 +32,10 @@ android {
 
   signingConfigs {
     create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
+      storeFile = rootProject.file(localProps.getProperty("RELEASE_STORE_FILE", "common_release_key.jks"))
+      storePassword = localProps.getProperty("RELEASE_STORE_PASSWORD")
+      keyAlias = localProps.getProperty("RELEASE_KEY_ALIAS")
+      keyPassword = localProps.getProperty("RELEASE_KEY_PASSWORD")
     }
     create("debugConfig") {
       storeFile = file("${rootDir}/debug.keystore")

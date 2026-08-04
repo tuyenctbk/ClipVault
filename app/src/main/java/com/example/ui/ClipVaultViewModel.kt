@@ -116,13 +116,19 @@ class ClipVaultViewModel(private val repository: ClipRepository) : ViewModel() {
         prefs.edit().putString("theme_mode", mode).apply()
     }
 
+    private var _lastAutoSyncedText: String? = null
+
     fun checkClipboard(context: Context) {
         val systemText = ClipboardHelper.getPrimaryClipText(context)
         _currentSystemClipboard.value = systemText
 
         if (systemText != null && _autoCaptureEnabled.value && !_incognitoMode.value) {
-            viewModelScope.launch {
-                repository.saveCapturedText(systemText, sourceApp = "Auto Sync")
+            // Only auto-save when the content has actually changed since last sync
+            if (systemText != _lastAutoSyncedText) {
+                _lastAutoSyncedText = systemText
+                viewModelScope.launch {
+                    repository.saveCapturedText(systemText, sourceApp = "Auto Sync")
+                }
             }
         }
     }
@@ -150,11 +156,11 @@ class ClipVaultViewModel(private val repository: ClipRepository) : ViewModel() {
                 isPinned = isPinned,
                 isSensitive = isSensitive,
                 timestamp = System.currentTimeMillis(),
-                copyCount = 0,
+                copyCount = 1,
                 label = label.trim(),
                 sourceApp = "Manual Input"
             )
-            repository.saveCapturedText(newClip.content, newClip.sourceApp, newClip.label, newClip.isSensitive)
+            repository.insertClip(newClip)
         }
     }
 

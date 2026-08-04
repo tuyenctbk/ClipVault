@@ -244,7 +244,7 @@ fun getGroupHeader(timestamp: Long, isPinned: Boolean): String {
         return "Today"
     }
 
-    val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
+    val yesterday = Calendar.getInstance().apply { timeInMillis = now.timeInMillis - 86_400_000L }
     if (yesterday.get(Calendar.YEAR) == itemYear && yesterday.get(Calendar.DAY_OF_YEAR) == itemDayOfYear) {
         return "Yesterday"
     }

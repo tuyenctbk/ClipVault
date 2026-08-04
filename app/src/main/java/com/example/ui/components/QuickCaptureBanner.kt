@@ -79,9 +79,8 @@ fun QuickCaptureBanner(
             }
         }
     } else if (!currentClipboard.isNullOrBlank()) {
-        val nonNullClip = currentClipboard ?: ""
         AnimatedVisibility(
-            visible = nonNullClip.isNotBlank(),
+            visible = true,
             enter = fadeIn(),
             exit = fadeOut()
         ) {
@@ -123,7 +122,7 @@ fun QuickCaptureBanner(
                         }
                     }
                     Text(
-                        text = nonNullClip,
+                        text = currentClipboard,
                         color = TextPrimary,
                         fontSize = 13.sp,
                         maxLines = 1,
