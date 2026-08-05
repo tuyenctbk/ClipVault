@@ -107,7 +107,7 @@ object ClipboardHelper {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 type = "image/*"
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             val shareIntent = Intent.createChooser(sendIntent, "Share image via").apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
