@@ -83,12 +83,6 @@ class ClipVaultViewModel(private val repository: ClipRepository) : ViewModel() {
         initialValue = emptyList()
     )
 
-    init {
-        viewModelScope.launch {
-            repository.initializeStarterDataIfEmpty()
-        }
-    }
-
     fun onSearchQueryChange(query: String) {
         _searchQuery.value = query
     }

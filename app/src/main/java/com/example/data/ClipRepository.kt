@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Build
 import com.example.util.ClipCategory
 import com.example.util.ClipClassifier
-import com.example.util.ClipboardHelper
 import com.example.util.ClipboardMonitorService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -67,16 +66,6 @@ class ClipRepository(
             ClipCategory.ALL -> clipDao.getAllClips()
             ClipCategory.PINNED -> clipDao.getPinnedClips()
             else -> clipDao.getClipsByCategory(category.name)
-        }
-    }
-
-    suspend fun initializeStarterDataIfEmpty() {
-        val count = clipDao.getClipCount().first()
-        if (count == 0) {
-            val defaultSnippets = ClipboardHelper.getDefaultVaultSnippets()
-            defaultSnippets.forEach { clip ->
-                clipDao.insertClip(clip)
-            }
         }
     }
 
